@@ -1,3 +1,4 @@
+import type { UpdateVersionColor } from "@/lib/update-version";
 import {
   index,
   boolean,
@@ -155,6 +156,10 @@ export const appUpdates = pgTable(
       .default(sql`gen_random_uuid()`),
     username: text("username").notNull(),
     version: text("version"),
+    versionColor: text("version_color")
+      .$type<UpdateVersionColor>()
+      .notNull()
+      .default("gray"),
     dateLabel: text("date_label"),
     emoji: text("emoji"),
     textLt: text("text_lt"),

@@ -36,6 +36,7 @@ export type AppUpdate = {
   id: string;
   username: string;
   version: string | null;
+  versionColor: import("@/lib/update-version").UpdateVersionColor;
   dateLabel: string | null;
   emoji: string | null;
   createdAt: string;

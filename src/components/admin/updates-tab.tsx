@@ -11,6 +11,12 @@ import {
 } from "@/lib/api/updates";
 import { pickTextByLang } from "@/lib/text";
 import { locales, type Locale } from "@/i18n/config";
+import { UpdateVersion } from "@/components/update-version";
+import {
+  UPDATE_VERSION_COLORS,
+  updateVersionColor,
+  type UpdateVersionColor,
+} from "@/lib/update-version";
 import { BroadcastForm } from "./broadcast-form";
 import { ErrorBanner } from "./error-banner";
 import type { AppUpdate, UpdateText } from "@/types/api";
@@ -32,6 +38,7 @@ export function UpdatesTab() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [activeLang, setActiveLang] = useState<Locale>("lt");
   const [version, setVersion] = useState("");
+  const [versionColor, setVersionColor] = useState<UpdateVersionColor>("gray");
   const [dateLabel, setDateLabel] = useState("");
   const [emoji, setEmoji] = useState("");
   const [text, setText] = useState<UpdateText>(EMPTY_TEXT);
@@ -45,6 +52,7 @@ export function UpdatesTab() {
 
   const resetForm = () => {
     setVersion("");
+    setVersionColor("gray");
     setDateLabel("");
     setEmoji("");
     setText(EMPTY_TEXT);
@@ -64,6 +72,7 @@ export function UpdatesTab() {
       const payload = {
         ...(editingId ? { id: editingId } : {}),
         version: version || null,
+        versionColor,
         dateLabel: dateLabel || null,
         emoji: emoji || null,
         text,
@@ -101,6 +110,7 @@ export function UpdatesTab() {
   const startEdit = (update: AppUpdate) => {
     setEditingId(update.id);
     setVersion(update.version ?? "");
+    setVersionColor(updateVersionColor(update.versionColor));
     setDateLabel(update.dateLabel ?? "");
     setEmoji(update.emoji ?? "");
     setText({
@@ -142,6 +152,7 @@ export function UpdatesTab() {
 
         <textarea
           placeholder={t("admin.textPlaceholder")}
+          aria-describedby="update-format-hint"
           className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-3 py-2 text-sm text-[var(--text)] min-h-[80px]"
           value={text[activeLang]}
           onChange={(event) =>
@@ -152,6 +163,33 @@ export function UpdatesTab() {
           }
         />
 
+        <p
+          id="update-format-hint"
+          className="text-xs leading-relaxed text-[var(--text-muted)]"
+        >
+          {t("admin.updateFormatHint")}
+        </p>
+        <fieldset>
+          <legend className="mb-2 text-sm font-medium text-[var(--text)]">
+            {t("admin.versionColor")}
+          </legend>
+          <div className="flex flex-wrap gap-2">
+            {UPDATE_VERSION_COLORS.map((color) => (
+              <button
+                key={color}
+                type="button"
+                aria-pressed={versionColor === color}
+                onClick={() => setVersionColor(color)}
+                className={`min-h-11 rounded-lg border p-1.5 ${versionColor === color ? "border-[var(--accent)]" : "border-transparent"}`}
+              >
+                <UpdateVersion
+                  color={color}
+                  version={t(`admin.versionColors.${color}`)}
+                />
+              </button>
+            ))}
+          </div>
+        </fieldset>
         <div className="flex flex-wrap gap-3">
           <input
             type="text"
@@ -228,9 +266,10 @@ export function UpdatesTab() {
                     </span>
                   )}
                   {update.version && (
-                    <span className="text-[10px] px-2 py-0.5 rounded-md bg-[var(--border-subtle)] text-[var(--text-muted)]">
-                      {update.version}
-                    </span>
+                    <UpdateVersion
+                      version={update.version}
+                      color={update.versionColor}
+                    />
                   )}
                 </div>
                 <p className="m-0 text-sm text-[var(--text)] whitespace-pre-wrap">

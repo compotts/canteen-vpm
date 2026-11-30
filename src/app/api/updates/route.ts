@@ -45,6 +45,7 @@ export async function POST(request: Request): Promise<Response> {
         .values({
           username,
           version: input.version,
+          versionColor: input.versionColor,
           dateLabel: input.dateLabel,
           emoji: input.emoji,
           ...textColumns(input.text),
@@ -77,6 +78,9 @@ export async function PATCH(request: Request): Promise<Response> {
         .update(appUpdates)
         .set({
           ...(input.version !== null && { version: input.version }),
+          ...(input.versionColor !== undefined && {
+            versionColor: input.versionColor,
+          }),
           ...(input.dateLabel !== null && { dateLabel: input.dateLabel }),
           ...(input.emoji !== null && { emoji: input.emoji }),
           ...(input.text ? textColumns(input.text) : {}),

@@ -387,7 +387,15 @@
       "notConfigured": "Notifications are not configured on the server. Check the VAPID environment variables on your host.",
       "forbidden": "Sign in to administration with permission to publish updates.",
       "invalid": "Check the notification title and text. The broadcast request could not be accepted."
-    }
+    },
+    "versionColor": "Version badge color",
+    "versionColors": {
+      "gray": "Gray",
+      "green": "Green",
+      "yellow": "Yellow",
+      "red": "Red"
+    },
+    "updateFormatHint": "Use the first line as a title and each following nonempty line as a change."
   },
   "design": {
     "navigation": "Navigation",
@@ -510,6 +518,8 @@
     },
     "orderPositions": "{count, plural, one {# item} other {# items}}",
     "weightAtLeast": "at least {weight}",
+    "newsIntro": "We keep improving the app to make it easier to use.",
+    "newsMission": "Create. Test. Improve.",
     "orderRestoreLoading": "Loading your saved order…",
     "orderRestoreError": "Could not restore your saved order. Refresh the data before saving."
   },

@@ -9,10 +9,16 @@ export function DesignDialog({
   title,
   children,
   onClose,
+  eyebrow,
+  description,
+  className,
 }: {
   title: string;
   children: React.ReactNode;
   onClose: () => void;
+  eyebrow?: string;
+  description?: string;
+  className?: string;
 }) {
   const t = useTranslations("design");
   const titleId = useId();
@@ -72,11 +78,17 @@ export function DesignDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="design-dialog"
+        className={`design-dialog ${className ?? ""}`}
         onClick={(event) => event.stopPropagation()}
       >
         <div className="design-dialog-heading">
-          <h2 id={titleId}>{title}</h2>
+          <div className="design-dialog-title">
+            {eyebrow && <p className="design-dialog-eyebrow">{eyebrow}</p>}
+            <h2 id={titleId}>{title}</h2>
+            {description && (
+              <p className="design-dialog-description">{description}</p>
+            )}
+          </div>
           <button
             type="button"
             className="design-icon-button"

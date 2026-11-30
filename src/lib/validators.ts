@@ -1,3 +1,4 @@
+import { UPDATE_VERSION_COLORS } from "./update-version";
 import { SITE_CONTENT_KEYS } from "./site-content";
 import { z } from "zod";
 import { ADMIN_PERMISSIONS } from "./permissions";
@@ -68,6 +69,7 @@ const updateTextSchema = z.object({
 
 export const appUpdateCreateSchema = z.object({
   version: optionalText,
+  versionColor: z.enum(UPDATE_VERSION_COLORS).default("gray"),
   dateLabel: optionalText,
   emoji: optionalText,
   text: updateTextSchema.default({ lt: "", ru: "", en: "" }),
@@ -76,6 +78,7 @@ export const appUpdateCreateSchema = z.object({
 export const appUpdatePatchSchema = z.object({
   id: z.string().trim().min(1, "id is required"),
   version: optionalText,
+  versionColor: z.enum(UPDATE_VERSION_COLORS).optional(),
   dateLabel: optionalText,
   emoji: optionalText,
   text: updateTextSchema.nullish(),

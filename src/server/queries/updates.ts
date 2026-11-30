@@ -1,3 +1,4 @@
+import { updateVersionColor } from "@/lib/update-version";
 import { desc } from "drizzle-orm";
 import { db } from "@/server/db";
 import { appUpdates } from "@/server/db/schema";
@@ -10,6 +11,7 @@ export function formatUpdate(row: AppUpdateRow): AppUpdate {
     id: row.id,
     username: row.username,
     version: row.version,
+    versionColor: updateVersionColor(row.versionColor),
     dateLabel: row.dateLabel,
     emoji: row.emoji,
     createdAt: row.createdAt.toISOString(),

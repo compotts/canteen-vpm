@@ -143,7 +143,9 @@ body {
 .input:focus {
   outline: none;
   border-color: var(--text-muted);
-  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text-muted);
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--text-muted);
 }
 
 .input::placeholder {
@@ -338,4 +340,52 @@ body {
   .collapsible {
     transition: none;
   }
+}
+
+.update-version {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.update-version[data-color="gray"] {
+  background: #e9e9e4;
+  color: #5e635e;
+}
+.update-version[data-color="green"] {
+  background: #def1d8;
+  color: #2b7538;
+}
+.update-version[data-color="yellow"] {
+  background: #fff0bf;
+  color: #885d13;
+}
+.update-version[data-color="red"] {
+  background: #fbe0db;
+  color: #a43b30;
+}
+:is(.dark, .sand-dark, .sage-dark, .blue-dark)
+  .update-version[data-color="gray"] {
+  background: #2f3941;
+  color: #d3d8dd;
+}
+:is(.dark, .sand-dark, .sage-dark, .blue-dark)
+  .update-version[data-color="green"] {
+  background: #263e2b;
+  color: #aed6a1;
+}
+:is(.dark, .sand-dark, .sage-dark, .blue-dark)
+  .update-version[data-color="yellow"] {
+  background: #473d25;
+  color: #efd188;
+}
+:is(.dark, .sand-dark, .sage-dark, .blue-dark)
+  .update-version[data-color="red"] {
+  background: #472c2b;
+  color: #f1b7a9;
 }

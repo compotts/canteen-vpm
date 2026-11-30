@@ -2,7 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Bell, Loader2, MessageSquare } from "lucide-react";
+import { Bell, Check, CodeXml, Loader2, MessageSquare } from "lucide-react";
+import { UpdateVersion } from "@/components/update-version";
+import { updateContent } from "@/lib/update-version";
 import { loadUpdates } from "@/lib/api/updates";
 import { pickTextByLang } from "@/lib/text";
 import type { AppUpdate } from "@/types/api";
@@ -109,7 +111,13 @@ export function DesignNews({ onReport }: { onReport: () => void }) {
         )}
       </button>
       {open && (
-        <DesignDialog title={t("newsTitle")} onClose={close}>
+        <DesignDialog
+          title={t("newsTitle")}
+          onClose={close}
+          eyebrow="FOOD DATA LAB"
+          description={t("newsIntro")}
+          className="design-news-dialog"
+        >
           {loading && (
             <p className="design-loading" role="status">
               <Loader2 size={17} aria-hidden="true" />
@@ -128,27 +136,52 @@ export function DesignNews({ onReport }: { onReport: () => void }) {
             <p>{t("newsEmpty")}</p>
           )}
           <ol className="design-news-list">
-            {updates.map((update) => (
-              <li key={update.id}>
-                <div className="design-news-meta">
-                  <time dateTime={update.createdAt}>
-                    {update.dateLabel ||
-                      new Intl.DateTimeFormat(locale, {
-                        day: "numeric",
-                        month: "long",
-                        year: "numeric",
-                      }).format(new Date(update.createdAt))}
-                  </time>
-                  {update.version && <span>{update.version}</span>}
-                </div>
-                <p>
-                  {update.emoji && (
-                    <span aria-hidden="true">{update.emoji} </span>
+            {updates.map((update) => {
+              const content = updateContent(
+                pickTextByLang(update.text, locale),
+              );
+              return (
+                <li key={update.id}>
+                  <div className="design-news-meta">
+                    <time dateTime={update.createdAt}>
+                      {update.dateLabel ||
+                        new Intl.DateTimeFormat(locale, {
+                          day: "2-digit",
+                          month: "2-digit",
+                          year: "numeric",
+                        }).format(new Date(update.createdAt))}
+                    </time>
+                    {update.version && (
+                      <UpdateVersion
+                        version={update.version}
+                        color={update.versionColor}
+                      />
+                    )}
+                  </div>
+                  {content.title && (
+                    <h3>
+                      {update.emoji && (
+                        <span aria-hidden="true">{update.emoji} </span>
+                      )}
+                      {content.title}
+                    </h3>
                   )}
-                  {pickTextByLang(update.text, locale)}
-                </p>
-              </li>
-            ))}
+                  <ul className="design-news-changes">
+                    {content.items.map((item, index) => (
+                      <li key={index}>
+                        <Check size={14} aria-hidden="true" />
+                        <span>
+                          {!content.title && index === 0 && update.emoji && (
+                            <span aria-hidden="true">{update.emoji} </span>
+                          )}
+                          {item}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              );
+            })}
           </ol>
           <div className="design-news-feedback">
             <p>{t("feedbackHint")}</p>
@@ -164,6 +197,11 @@ export function DesignNews({ onReport }: { onReport: () => void }) {
               {t("reportProblem")}
             </button>
           </div>
+          <footer className="design-news-footer">
+            <CodeXml size={21} aria-hidden="true" />
+            <p>{t("newsMission")}</p>
+            <span>Visagino TECH · FOOD DATA LAB</span>
+          </footer>
         </DesignDialog>
       )}
     </>

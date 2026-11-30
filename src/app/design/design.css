@@ -2560,3 +2560,113 @@
   margin-top: 1px;
   color: #738c42;
 }
+.design-dialog-title {
+  min-width: 0;
+}
+.design-news-dialog {
+  max-width: 620px;
+}
+.design-news-dialog .design-dialog-heading {
+  margin-bottom: 0;
+  align-items: flex-start;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--dp-line);
+}
+.design-news-dialog .design-dialog-heading h2 {
+  font-family: var(--font-design-sans), Arial, sans-serif;
+  font-size: 23px;
+  font-weight: 650;
+}
+.design-dialog-eyebrow {
+  margin-bottom: 6px !important;
+  font-size: 10px;
+  font-weight: 750;
+  color: #778e51;
+  letter-spacing: 0.03em;
+}
+.design-dialog-description {
+  margin-top: 10px !important;
+  color: var(--dp-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.design-news-dialog .design-news-list {
+  margin: 0;
+}
+.design-news-dialog .design-news-list > li {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--dp-line);
+}
+.design-news-dialog .design-news-list > li:first-child {
+  padding-top: 18px;
+}
+.design-news-dialog .design-news-meta {
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 11px;
+}
+.design-news-dialog .design-news-list h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-design-sans), Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.design-news-changes {
+  display: grid;
+  gap: 7px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.design-news-changes > li {
+  padding: 0;
+  border: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.design-news-changes > li > svg {
+  flex-shrink: 0;
+  margin-top: 4px;
+  color: #7e9658;
+}
+.design-news-changes > li > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.design-news-dialog .design-news-feedback {
+  padding-top: 18px;
+}
+.design-news-dialog .design-news-feedback p {
+  display: none;
+}
+.design-news-dialog .design-news-feedback .design-button {
+  background: transparent;
+  color: var(--dp-ink);
+  border: 1px solid var(--dp-line);
+  box-shadow: none;
+  font-size: 11px;
+  min-height: 38px;
+}
+.design-news-footer {
+  padding: 26px 0 6px;
+  text-align: center;
+}
+.design-news-footer > svg {
+  margin: 0 auto 8px;
+  color: var(--dp-rust);
+}
+.design-news-footer p {
+  font-size: 15px;
+  font-weight: 650;
+}
+.design-news-footer > span {
+  display: block;
+  margin-top: 5px;
+  color: var(--dp-muted);
+  font-size: 11px;
+}

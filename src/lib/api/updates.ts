@@ -1,9 +1,11 @@
+import type { UpdateVersionColor } from "@/lib/update-version";
 import { apiFetch } from "./client";
 import type { AppUpdate, UpdateText } from "@/types/api";
 
 export type UpdateInput = {
   id?: string;
   version: string | null;
+  versionColor?: UpdateVersionColor;
   dateLabel: string | null;
   emoji: string | null;
   text: UpdateText;

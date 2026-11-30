@@ -15,6 +15,7 @@ import { sendFeedback } from "@/lib/api/feedback";
 import { pickTextByLang } from "@/lib/text";
 import type { AppUpdate, UserProfile } from "@/types/api";
 import { loadUserProfile } from "@/lib/api/profile";
+import { UpdateVersion } from "@/components/update-version";
 import { OrderStatusCard } from "./order-status-card";
 
 export function HomeView({ updates }: { updates: AppUpdate[] }) {
@@ -61,7 +62,7 @@ export function HomeView({ updates }: { updates: AppUpdate[] }) {
       setFeedbackText("");
     } catch (error) {
       setSendError(
-        error instanceof Error ? error.message : t("home.feedbackModal.error")
+        error instanceof Error ? error.message : t("home.feedbackModal.error"),
       );
     } finally {
       setSending(false);
@@ -73,7 +74,9 @@ export function HomeView({ updates }: { updates: AppUpdate[] }) {
   return (
     <div className="flex-1 max-w-[430px] md:max-w-4xl mx-auto w-full px-4 md:px-6 py-6 box-border">
       <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-[var(--text)] m-0 mb-5 break-words">
-        {profile?.fullName ? t("home.greeting", { name: profile.fullName }) : t("home.greetingFallback")}
+        {profile?.fullName
+          ? t("home.greeting", { name: profile.fullName })
+          : t("home.greetingFallback")}
       </h1>
 
       <OrderStatusCard key={locale} />
@@ -140,9 +143,10 @@ export function HomeView({ updates }: { updates: AppUpdate[] }) {
                       )}
 
                       {update.version && (
-                        <span className="text-[10px] px-2 py-0.5 rounded-md bg-[var(--border-subtle)] text-[var(--text-muted)]">
-                          {update.version}
-                        </span>
+                        <UpdateVersion
+                          version={update.version}
+                          color={update.versionColor}
+                        />
                       )}
                     </div>
 
