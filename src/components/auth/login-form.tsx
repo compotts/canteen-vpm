@@ -128,7 +128,6 @@ export function LoginForm() {
           </div>
           <h1 id="login-title">
             {t("login.title")}
-            <span>.</span>
           </h1>
           <p className="login-card-intro" id="login-description">
             {t("login.winter.credentials")}

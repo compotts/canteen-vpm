@@ -7,8 +7,8 @@ export type OrderInput = {
   orderTotal: number;
 };
 
-export function loadOrderHistory(): Promise<OrderRecord[]> {
-  return apiFetch<OrderRecord[]>("/api/history");
+export function loadOrderHistory(signal?: AbortSignal): Promise<OrderRecord[]> {
+  return apiFetch<OrderRecord[]>("/api/history", { cache: "no-store", signal });
 }
 
 export function saveOrderToHistory(order: OrderInput): Promise<OrderRecord> {
@@ -21,7 +21,7 @@ export function saveOrderToHistory(order: OrderInput): Promise<OrderRecord> {
 export function updateOrderItemQuantity(
   menuDate: string,
   itemId: OrderItem["id"],
-  nextQuantity: number
+  nextQuantity: number,
 ): Promise<OrderRecord | null> {
   return apiFetch<OrderRecord | null>("/api/history", {
     method: "PATCH",
@@ -32,7 +32,7 @@ export function updateOrderItemQuantity(
 export function removeOrderByMenuDate(menuDate: string): Promise<null> {
   return apiFetch<null>(
     `/api/history?menuDate=${encodeURIComponent(menuDate)}`,
-    { method: "DELETE" }
+    { method: "DELETE" },
   );
 }
 

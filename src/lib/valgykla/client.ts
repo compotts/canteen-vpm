@@ -1,4 +1,5 @@
 import { VALGYKLA_API_BASE } from "@/lib/constants";
+import type { OrderRecord } from "@/types/api";
 import { ApiError, apiFetch } from "@/lib/api/client";
 
 export const INVALID_CREDENTIALS = "invalid_credentials";
@@ -6,21 +7,19 @@ export const CANTEEN_UNAVAILABLE = "canteen_unavailable";
 
 function assertAuthorized(response: Response): void {
   if (response.status === 401) throw new ApiError(401, "unauthorized");
-  if (!response.ok) throw new ApiError(response.status, `HTTP ${response.status}`);
+  if (!response.ok)
+    throw new ApiError(response.status, `HTTP ${response.status}`);
 }
 
 function hasLoginError(html: string): boolean {
   return Boolean(
     new DOMParser()
       .parseFromString(html, "text/html")
-      .querySelector(".messages.errors")
+      .querySelector(".messages.errors"),
   );
 }
 
-export async function login(
-  username: string,
-  password: string
-): Promise<void> {
+export async function login(username: string, password: string): Promise<void> {
   const response = await fetch(`${VALGYKLA_API_BASE}/login`, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -32,7 +31,7 @@ export async function login(
   if (!response.ok) {
     throw new ApiError(
       response.status,
-      response.status === 401 ? INVALID_CREDENTIALS : CANTEEN_UNAVAILABLE
+      response.status === 401 ? INVALID_CREDENTIALS : CANTEEN_UNAVAILABLE,
     );
   }
   if (hasLoginError(html)) {
@@ -59,7 +58,10 @@ export async function getOrderMakePage(signal?: AbortSignal): Promise<string> {
   return response.text();
 }
 
-export async function getOrderPage(date: string, signal?: AbortSignal): Promise<string> {
+export async function getOrderPage(
+  date: string,
+  signal?: AbortSignal,
+): Promise<string> {
   const response = await fetch(`${VALGYKLA_API_BASE}/orders/make/${date}`, {
     method: "GET",
     credentials: "include",
@@ -70,18 +72,27 @@ export async function getOrderPage(date: string, signal?: AbortSignal): Promise<
   return response.text();
 }
 
+export type SubmitOrderResult = {
+  ok: true;
+  order: OrderRecord | null;
+  historySaved: boolean;
+};
+
 export async function submitOrder(
   date: string,
-  quantities: Record<string, string>
-): Promise<void> {
+  quantities: Record<string, string>,
+): Promise<SubmitOrderResult> {
   const normalized = Object.fromEntries(
     Object.entries(quantities).map(([id, value]) => [
       id,
       value == null ? "" : String(value).replace(",", "."),
-    ])
+    ]),
   );
-  await apiFetch(`/api/orders/${encodeURIComponent(date)}`, {
-    method: "POST",
-    body: { quantities: normalized },
-  });
+  return apiFetch<SubmitOrderResult>(
+    `/api/orders/${encodeURIComponent(date)}`,
+    {
+      method: "POST",
+      body: { quantities: normalized },
+    },
+  );
 }

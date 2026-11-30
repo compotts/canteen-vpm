@@ -8,7 +8,13 @@ import { errorResponse, HttpError, json, parse, readJson } from "@/server/http";
 import { getSessionId } from "@/server/valgykla-identity";
 import { orderResponseStatus } from "@/server/order-response";
 import { getAvailableMenuLink, getSessionMenu } from "@/server/menu/source";
+import { buildSubmittedOrder } from "@/lib/order-summary";
+import { persistSubmittedOrder } from "@/server/queries/history";
+import type { OrderRecord } from "@/types/api";
 import { isMenuDateOpen } from "@/lib/menu-dates";
+
+export const runtime = "nodejs";
+export const maxDuration = 60;
 
 const quantitiesSchema = z.object({
   quantities: z
@@ -59,6 +65,7 @@ export async function POST(
       Object.keys(quantities).some((id) => !ids.has(id))
     )
       throw new HttpError(409, "menu changed", { code: "menu_changed" });
+    const snapshot = buildSubmittedOrder(current, quantities);
     const [entry] = await recordActivity(
       {
         username,
@@ -66,7 +73,7 @@ export async function POST(
         action: "order_submit",
         status: "pending",
         target: date,
-        details: { menuDate: date, quantities },
+        details: { menuDate: date, quantities, order: snapshot },
       },
       request,
     );
@@ -99,21 +106,39 @@ export async function POST(
       status = "unknown";
     }
 
-    try {
-      await db
-        .update(activityLogs)
-        .set({
-          status,
-          details: {
-            ...entry.details,
-            menuDate: date,
-            quantities,
-            upstreamStatus,
-          },
-        })
-        .where(eq(activityLogs.id, entry.id));
-    } catch (error) {
-      console.error("Failed to update order activity:", error);
+    const details = {
+      ...entry.details,
+      menuDate: date,
+      quantities,
+      upstreamStatus,
+    };
+    let order: OrderRecord | null = null;
+    let historySaved = false;
+    if (status === "success") {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          order = await persistSubmittedOrder(username, snapshot, {
+            id: entry.id,
+            details,
+          });
+          historySaved = true;
+          break;
+        } catch {
+          if (attempt === 1)
+            console.error("Failed to persist confirmed order history");
+        }
+      }
+    }
+
+    if (!historySaved) {
+      try {
+        await db
+          .update(activityLogs)
+          .set({ status, details: { ...details, historySaved } })
+          .where(eq(activityLogs.id, entry.id));
+      } catch (error) {
+        console.error("Failed to update order activity:", error);
+      }
     }
 
     if (status === "unknown") {
@@ -123,7 +148,7 @@ export async function POST(
     }
     if (status === "failed")
       throw new HttpError(400, "canteen rejected the order");
-    return json({ ok: true });
+    return json({ ok: true, order, historySaved });
   } catch (error) {
     return errorResponse(error);
   }

@@ -411,7 +411,7 @@
     "grams": "g",
     "total": "Iš viso",
     "reviewOrder": "Peržiūrėti užsakymą",
-    "saveHint": "Užsakymas bus išsiųstas valgyklai. Jį galima keisti iki užsakymų priėmimo pabaigos.",
+    "saveHint": "Rinkis tiek, kiek suvalgysi",
     "emptyCart": "Ką rinksiesi pietums?",
     "emptyCartHint": "Pridėk mėgstamus patiekalus iš meniu ir jie atsiras čia.",
     "dayMenu": "Dienos meniu",
@@ -507,7 +507,11 @@
       "idea": "Bendra idėja",
       "mission": "Tiriame. Kuriame. Tobuliname.",
       "fields": "Technologijos · Duomenys · Aplinkosauga"
-    }
+    },
+    "orderPositions": "{count, plural, one {# patiekalas} few {# patiekalai} other {# patiekalų}}",
+    "weightAtLeast": "bent {weight}",
+    "orderRestoreLoading": "Įkeliamas išsaugotas užsakymas…",
+    "orderRestoreError": "Nepavyko atkurti išsaugoto užsakymo. Prieš išsaugodamas atnaujink duomenis."
   },
   "interface": {
     "title": "Sąsaja",

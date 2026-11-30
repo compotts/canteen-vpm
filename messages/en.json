@@ -411,7 +411,7 @@
     "grams": "g",
     "total": "Total",
     "reviewOrder": "Review order",
-    "saveHint": "Your order will be sent to the canteen. You can edit it before ordering closes.",
+    "saveHint": "Choose only as much as you can eat",
     "emptyCart": "What sounds good?",
     "emptyCartHint": "Add your favorite dishes from the menu to see them here.",
     "dayMenu": "Daily menu",
@@ -507,7 +507,11 @@
       "idea": "Shared idea",
       "mission": "Explore. Create. Improve.",
       "fields": "Technology · Data · Environment"
-    }
+    },
+    "orderPositions": "{count, plural, one {# item} other {# items}}",
+    "weightAtLeast": "at least {weight}",
+    "orderRestoreLoading": "Loading your saved order…",
+    "orderRestoreError": "Could not restore your saved order. Refresh the data before saving."
   },
   "interface": {
     "title": "Interface",

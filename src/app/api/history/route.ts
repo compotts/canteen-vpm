@@ -2,7 +2,11 @@ import { auditMutation } from "@/server/activity";
 import { and, eq } from "drizzle-orm";
 import { db } from "@/server/db";
 import { orderHistory, type OrderItem } from "@/server/db/schema";
-import { formatOrder, getOrderHistory } from "@/server/queries/history";
+import {
+  formatOrder,
+  getOrderHistory,
+  saveOrderHistory,
+} from "@/server/queries/history";
 import { requireIdentity } from "@/server/auth";
 import {
   HttpError,
@@ -22,7 +26,9 @@ const snapQuantity = (value: number): number =>
 export async function GET(request: Request): Promise<Response> {
   try {
     const username = await requireIdentity(request);
-    return json(await getOrderHistory(username));
+    return Response.json(await getOrderHistory(username), {
+      headers: { "Cache-Control": "private, no-store" },
+    });
   } catch (error) {
     return errorResponse(error);
   }
@@ -34,39 +40,7 @@ export async function POST(request: Request): Promise<Response> {
     const username = await requireIdentity(request);
     const input = parse(orderSaveSchema, body);
 
-    const [row] = await auditMutation(
-      db
-        .insert(orderHistory)
-        .values({
-          id: crypto.randomUUID(),
-          username,
-          menuDate: input.menuDate,
-          items: input.items,
-          orderTotal: String(input.orderTotal),
-        })
-        .onConflictDoUpdate({
-          target: [orderHistory.username, orderHistory.menuDate],
-          set: {
-            items: input.items,
-            orderTotal: String(input.orderTotal),
-            updatedAt: new Date(),
-          },
-        })
-        .returning(),
-      {
-        username,
-        category: "orders",
-        action: "history_save",
-        target: input.menuDate,
-        details: {
-          ...input,
-          source: "client_history",
-        },
-      },
-      request
-    );
-
-    return json(formatOrder(row));
+    return json(await saveOrderHistory(username, input, request));
   } catch (error) {
     return errorResponse(error);
   }
@@ -80,7 +54,7 @@ export async function PATCH(request: Request): Promise<Response> {
 
     const scope = and(
       eq(orderHistory.username, username),
-      eq(orderHistory.menuDate, input.menuDate)
+      eq(orderHistory.menuDate, input.menuDate),
     );
 
     const [order] = await db
@@ -124,14 +98,14 @@ export async function PATCH(request: Request): Promise<Response> {
             items: nextItems,
           },
         },
-        request
+        request,
       );
       return noContent();
     }
 
     const nextTotal = nextItems.reduce(
       (sum, item) => sum + (Number(item.totalPrice) || 0),
-      0
+      0,
     );
 
     const [row] = await auditMutation(
@@ -155,7 +129,7 @@ export async function PATCH(request: Request): Promise<Response> {
           items: nextItems,
         },
       },
-      request
+      request,
     );
 
     return json(formatOrder(row));
@@ -176,20 +150,18 @@ export async function DELETE(request: Request): Promise<Response> {
           menuDate
             ? and(
                 eq(orderHistory.username, username),
-                eq(orderHistory.menuDate, menuDate)
+                eq(orderHistory.menuDate, menuDate),
               )
-            : eq(orderHistory.username, username)
+            : eq(orderHistory.username, username),
         ),
       {
         username,
         category: "orders",
         action: "history_delete",
         target: menuDate,
-        details: {
-
-        },
+        details: {},
       },
-      request
+      request,
     );
 
     return noContent();

@@ -11,11 +11,7 @@ import { useFavorites } from "@/components/favorites-provider";
 import { favoriteKey } from "@/lib/favorites";
 import { ApiError, apiFetch } from "@/lib/api/client";
 import { submitOrder } from "@/lib/valgykla/client";
-import {
-  loadOrderHistory,
-  saveOrderToHistory,
-  removeOrderByMenuDate,
-} from "@/lib/api/history";
+import { loadOrderHistory } from "@/lib/api/history";
 import type { Menu } from "@/lib/valgykla/types";
 import { loadUserProfile } from "@/lib/api/profile";
 import type { UserProfile } from "@/types/api";
@@ -40,6 +36,7 @@ import {
   Nut,
   Plus,
   Search,
+  Scale,
   Settings2,
   ShoppingBasket,
   Soup,
@@ -58,6 +55,11 @@ import {
 } from "@/lib/menu-dates";
 import { loadMenuArchive } from "@/lib/api/menu-archive";
 import { loadDishTranslations } from "@/lib/valgykla/translations";
+import {
+  portionGrams,
+  savedOrderCart,
+  mergeOrderHistory,
+} from "@/lib/order-summary";
 import { normalizeDishName } from "@/lib/text";
 import type { ArchivedMenu } from "@/lib/menu-archive";
 import type { DishTranslationMap } from "@/lib/valgykla/types";
@@ -122,6 +124,9 @@ export function CanteenApp() {
   const [submitting, setSubmitting] = useState(false);
   const [uncertain, setUncertain] = useState(false);
   const submittingRef = useRef(false);
+  const historyVersion = useRef(0);
+  const historyChanges = useRef(new Set<string>());
+  const [historyReady, setHistoryReady] = useState(false);
   const [historyError, setHistoryError] = useState(false);
   const [clock, setClock] = useState(() => new Date());
   const [weekOffset, setWeekOffset] = useState(0);
@@ -218,7 +223,14 @@ export function CanteenApp() {
   const currentDishes = archiveDishes(currentSource);
   const menuOpen =
     dateCanBeOrdered && archiveMode === "ready" && currentDishes.length > 0;
-  const orderable = menuOpen && !submitting && !uncertain;
+  const hasSourceOrder =
+    availableArchive?.sections.some((section) =>
+      section.items.some(
+        (item) => Number(item.initialQuantity.replace(",", ".")) > 0,
+      ),
+    ) ?? false;
+  const orderable =
+    menuOpen && (historyReady || hasSourceOrder) && !submitting && !uncertain;
   const menuDishes =
     date === availableArchive?.date
       ? currentDishes
@@ -266,19 +278,25 @@ export function CanteenApp() {
         setArchiveMode("ready");
         if (menu) {
           setDate(menu.date);
-          setCarts((previous) => ({
-            ...previous,
-            [menu.date]:
-              previous[menu.date] ??
-              Object.fromEntries(
-                menu.sections.flatMap((section) =>
-                  section.items.map((item) => [
-                    `menu-${menu.date}-${item.id}`,
-                    Number(item.initialQuantity.replace(",", ".")) || 0,
-                  ]),
+          const hasPortions = menu.sections.some((section) =>
+            section.items.some(
+              (item) => Number(item.initialQuantity.replace(",", ".")) > 0,
+            ),
+          );
+          if (hasPortions)
+            setCarts((previous) => ({
+              ...previous,
+              [menu.date]:
+                previous[menu.date] ??
+                Object.fromEntries(
+                  menu.sections.flatMap((section) =>
+                    section.items.map((item) => [
+                      `menu-${menu.date}-${item.id}`,
+                      Number(item.initialQuantity.replace(",", ".")) || 0,
+                    ]),
+                  ),
                 ),
-              ),
-          }));
+            }));
         }
       })
       .catch((error) => {
@@ -291,18 +309,26 @@ export function CanteenApp() {
 
   useEffect(() => {
     let active = true;
-    loadOrderHistory()
+    const version = historyVersion.current;
+    const controller = new AbortController();
+    loadOrderHistory(controller.signal)
       .then((orders) => {
         if (active) {
-          setSavedOrders(orders);
+          setSavedOrders((previous) =>
+            version === historyVersion.current
+              ? orders
+              : mergeOrderHistory(orders, previous, historyChanges.current),
+          );
           setHistoryError(false);
+          setHistoryReady(true);
         }
       })
       .catch(() => {
-        if (active) setHistoryError(true);
+        if (active && version === historyVersion.current) setHistoryError(true);
       });
     return () => {
       active = false;
+      controller.abort();
     };
   }, [historyRetry]);
 
@@ -350,7 +376,9 @@ export function CanteenApp() {
     setOnlyFavorites(false);
     navigate("menu");
   };
-  const cart = carts[date] ?? {};
+  const cart =
+    carts[date] ??
+    savedOrderCart(savedOrders.find((order) => order.menuDate === date));
   const money = (cents: number) =>
     new Intl.NumberFormat(locale, {
       style: "currency",
@@ -366,6 +394,19 @@ export function CanteenApp() {
     (sum, dish) => sum + Math.round(dish.cents * cart[dish.id]),
     0,
   );
+  let cartWeight = 0;
+  let unknownWeight = false;
+  for (const dish of cartItems) {
+    const grams = portionGrams(dish.weightLabel);
+    if (grams === null) unknownWeight = true;
+    else cartWeight += grams * cart[dish.id];
+  }
+  const weight = `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(cartWeight)} ${t("grams")}`;
+  const cartWeightLabel = unknownWeight
+    ? cartWeight
+      ? t("weightAtLeast", { weight })
+      : t("weightUnknown")
+    : weight;
   const featured = featuredDishes[activeFeaturedIndex];
   const visibleDishes = menuDishes.filter(
     (dish) =>
@@ -388,7 +429,7 @@ export function CanteenApp() {
     if (!orderable || !isMenuDateOpen(date, availableArchive?.date ?? null))
       return;
     setCarts((previous) => {
-      const next = { ...previous[date] };
+      const next = { ...cart };
       if (quantity <= 0) delete next[id];
       else next[id] = quantity;
       return { ...previous, [date]: next };
@@ -427,7 +468,7 @@ export function CanteenApp() {
     setSubmitting(true);
     setNotice(null);
     try {
-      await submitOrder(
+      const result = await submitOrder(
         date,
         Object.fromEntries(
           currentDishes.map((dish) => [
@@ -436,32 +477,21 @@ export function CanteenApp() {
           ]),
         ),
       );
-      try {
-        if (cartItems.length) {
-          const saved = await saveOrderToHistory({
-            menuDate: date,
-            orderTotal: total / 100,
-            items: cartItems.map((dish) => ({
-              id: dish.sourceId,
-              name: dish.sourceName,
-              weight: dish.weightLabel ?? "",
-              quantity: cart[dish.id],
-              pricePerUnit: dish.cents / 100,
-              totalPrice: Math.round(dish.cents * cart[dish.id]) / 100,
-            })),
-          });
-          setSavedOrders((previous) => [
-            saved,
-            ...previous.filter((order) => order.menuDate !== date),
-          ]);
-        } else {
-          await removeOrderByMenuDate(date);
-          setSavedOrders((previous) =>
-            previous.filter((order) => order.menuDate !== date),
-          );
-        }
+      if (result.historySaved) {
+        historyVersion.current += 1;
+        historyChanges.current.add(date);
+        setSavedOrders((previous) =>
+          result.order
+            ? [
+                result.order,
+                ...previous.filter((order) => order.menuDate !== date),
+              ]
+            : previous.filter((order) => order.menuDate !== date),
+        );
+        setHistoryError(false);
+        setHistoryReady(true);
         setNotice(t("saved"));
-      } catch {
+      } else {
         setNotice(t("historySaveError"));
       }
     } catch (error) {
@@ -565,8 +595,25 @@ export function CanteenApp() {
       ) : (
         <div className="design-cart-empty">
           <ShoppingBasket size={32} />
-          <p>{t("emptyCart")}</p>
-          <span>{t("emptyCartHint")}</span>
+          <p>
+            {t(
+              !historyReady && !hasSourceOrder
+                ? "orderRestoreLoading"
+                : "emptyCart",
+            )}
+          </p>
+          {(historyReady || hasSourceOrder) && (
+            <span>{t("emptyCartHint")}</span>
+          )}
+        </div>
+      )}
+      {full && (historyReady || hasSourceOrder) && (
+        <div className="design-cart-weight">
+          <Scale size={17} aria-hidden="true" />
+          <span>
+            {t("orderPositions", { count: cartItems.length })} ·{" "}
+            {cartWeightLabel}
+          </span>
         </div>
       )}
       <div className="design-cart-total">
@@ -584,7 +631,8 @@ export function CanteenApp() {
         <ArrowRight size={17} />
       </button>
       {full && (
-        <p className="design-fineprint">
+        <p className={`design-fineprint ${menuOpen ? "design-order-eco" : ""}`}>
+          {menuOpen && <Leaf size={16} aria-hidden="true" />}
           {t(
             menuOpen
               ? "saveHint"
@@ -655,19 +703,20 @@ export function CanteenApp() {
                   ? homeText("greeting", { name: profile.fullName })
                   : t("heroTitle")
                 : t(`nav.${screen}`)}
-              <span className="design-title-dot">.</span>
             </h1>
           </div>
-          <div className="design-deadline">
-            <div className="design-deadline-main">
-              <Clock3 size={31} />
-              <div>
-                <span>{t("orderUntil")}</span>
-                <strong>09:00</strong>
+          {screen !== "history" && (
+            <div className="design-deadline">
+              <div className="design-deadline-main">
+                <Clock3 size={31} />
+                <div>
+                  <span>{t("orderUntil")}</span>
+                  <strong>09:00</strong>
+                </div>
+                <Leaf className="design-deadline-leaf" size={90} />
               </div>
-              <Leaf className="design-deadline-leaf" size={90} />
             </div>
-          </div>
+          )}
         </section>
 
         {notice && (
@@ -738,6 +787,28 @@ export function CanteenApp() {
           </section>
         )}
 
+        {screen !== "history" &&
+          menuOpen &&
+          !historyReady &&
+          !hasSourceOrder &&
+          !historyError && (
+            <div className="design-date-status" role="status">
+              <Clock3 size={17} aria-hidden="true" />
+              <span>{t("orderRestoreLoading")}</span>
+            </div>
+          )}
+        {screen !== "history" && historyError && (
+          <div className="design-date-status" role="alert">
+            <Info size={17} />
+            <span>{t("orderRestoreError")}</span>
+            <button
+              type="button"
+              onClick={() => setHistoryRetry((value) => value + 1)}
+            >
+              {t("retry")}
+            </button>
+          </div>
+        )}
         {screen !== "history" && archiveMode === "error" && (
           <div className="design-date-status" role="alert">
             <Info size={17} />
@@ -1154,7 +1225,11 @@ export function CanteenApp() {
         )}
         {screen === "history" && (
           <section className="design-history">
-            {historyError ? (
+            {!historyReady && !historyError ? (
+              <p className="design-loading" role="status">
+                {t("infoLoading")}
+              </p>
+            ) : historyError ? (
               <div className="design-empty" role="alert">
                 {t("historyError")}
                 <button
