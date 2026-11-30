@@ -5,9 +5,19 @@ import { useLocale, useTranslations } from "next-intl";
 import { Loader2 } from "lucide-react";
 import { loadSiteContent } from "@/lib/api/site-content";
 import { pickTextByLang } from "@/lib/text";
+import { DesignProjectTeam } from "./design-project-team";
 import type { SiteContent, SiteContentKey } from "@/lib/site-content";
 
 export function DesignContent({ section }: { section: SiteContentKey }) {
+  return (
+    <>
+      {section === "about" && <DesignProjectTeam />}
+      <ContentText section={section} />
+    </>
+  );
+}
+
+function ContentText({ section }: { section: SiteContentKey }) {
   const t = useTranslations("design");
   const locale = useLocale();
   const [content, setContent] = useState<SiteContent | null>(null);

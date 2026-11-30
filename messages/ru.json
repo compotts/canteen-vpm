@@ -499,7 +499,15 @@
       "light": "Светлое",
       "dark": "Темное"
     },
-    "aboutSubtitle": "Познакомьтесь с проектом FOOD DATA LAB"
+    "aboutSubtitle": "Познакомьтесь с проектом FOOD DATA LAB",
+    "projectTeam": {
+      "title": "Наша команда",
+      "students": "Ученики",
+      "teachers": "Учителя",
+      "idea": "Общая идея",
+      "mission": "Исследуем. Создаем. Улучшаем.",
+      "fields": "Технологии · Данные · Экология"
+    }
   },
   "interface": {
     "title": "Интерфейс",

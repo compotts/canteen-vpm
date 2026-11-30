@@ -499,7 +499,15 @@
       "light": "Light",
       "dark": "Dark"
     },
-    "aboutSubtitle": "Discover the FOOD DATA LAB project"
+    "aboutSubtitle": "Discover the FOOD DATA LAB project",
+    "projectTeam": {
+      "title": "Our team",
+      "students": "Students",
+      "teachers": "Teachers",
+      "idea": "Shared idea",
+      "mission": "Explore. Create. Improve.",
+      "fields": "Technology · Data · Environment"
+    }
   },
   "interface": {
     "title": "Interface",

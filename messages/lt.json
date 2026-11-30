@@ -499,7 +499,15 @@
       "light": "Šviesi",
       "dark": "Tamsi"
     },
-    "aboutSubtitle": "Susipažinkite su FOOD DATA LAB projektu"
+    "aboutSubtitle": "Susipažinkite su FOOD DATA LAB projektu",
+    "projectTeam": {
+      "title": "Mūsų komanda",
+      "students": "Mokiniai",
+      "teachers": "Mokytojai",
+      "idea": "Bendra idėja",
+      "mission": "Tiriame. Kuriame. Tobuliname.",
+      "fields": "Technologijos · Duomenys · Aplinkosauga"
+    }
   },
   "interface": {
     "title": "Sąsaja",
