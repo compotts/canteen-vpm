@@ -505,3 +505,54 @@ test("failure to persist a broadcast result never allows it to be sent twice", a
   assert.equal((await repeated.json()).state, "pending");
   assert.equal(fixture.sends(), 1);
 });
+
+test("menu calendar fills the current view with weekdays and keeps the available order date", () => {
+  assert.deepEqual(dates.menuCalendarDays("2026-11-30", 0, "2026-11-29"), [
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-30",
+  ]);
+  assert.deepEqual(dates.menuCalendarDays("2026-11-30", 0, "2026-11-30"), [
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+  ]);
+});
+
+test("menu calendar never exposes weekends or archive dates older than seven days", () => {
+  for (const [today, available] of [
+    ["2026-11-29", "2026-11-30"],
+    ["2026-11-27", "2026-11-30"],
+    ["2026-12-03", "2026-12-04"],
+    ["2027-01-01", "2027-01-04"],
+  ]) {
+    for (let offset = -8; offset <= 2; offset++) {
+      for (const date of dates.menuCalendarDays(available, offset, today)) {
+        const day = new Date(`${date}T12:00:00Z`).getUTCDay();
+        assert.ok(day >= 1 && day <= 5);
+        assert.ok(date >= dates.addMenuDays(today, -7));
+        assert.ok(
+          date <=
+            (available > dates.addMenuDays(today, 1)
+              ? available
+              : dates.addMenuDays(today, 1)),
+        );
+      }
+    }
+  }
+  assert.deepEqual(dates.menuCalendarDays("2026-11-30", -1, "2026-11-29"), [
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+  ]);
+  assert.deepEqual(dates.menuCalendarDays("2026-11-30", -2, "2026-11-29"), []);
+  assert.deepEqual(dates.menuCalendarDays("2026-11-30", -2, "2026-11-27"), [
+    "2026-11-20",
+  ]);
+});

@@ -222,7 +222,7 @@
   color: white;
   border-radius: 18px;
   overflow: hidden;
-  background: linear-gradient(120deg, #c06e50, #ac4e35);
+  background: #b65d40;
   box-shadow: 0 5px 18px #ad573522;
 }
 .design-deadline-main {
@@ -322,7 +322,7 @@
   justify-content: center;
   flex-direction: column;
   gap: 1px;
-  background: linear-gradient(#fffdfa, #f3ede3);
+  background: #faf6ee;
   border: 1px solid #ebe3d8;
   border-radius: 25px;
   box-shadow: 0 2px 3px #30201009;
@@ -336,7 +336,7 @@
   color: #7a796e;
 }
 .design-day.is-active {
-  background: linear-gradient(#2c5266, #17394b);
+  background: #244b60;
   color: white;
   border-color: var(--dp-blue);
   box-shadow: 0 4px 9px #193f5320;
@@ -379,12 +379,7 @@
 .design-feature-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    #152413df 0%,
-    #15241391 33%,
-    #15241305 75%
-  );
+  background: #15241380;
 }
 .design-feature-badge {
   position: absolute;
@@ -489,7 +484,7 @@
   padding: 21px;
   border: 1px solid var(--dp-line);
   border-radius: 20px;
-  background: linear-gradient(130deg, #fffdf9, #fbf7ef);
+  background: #fffdf9;
   box-shadow: 0 4px 10px #60452c09;
 }
 .design-cart-title {
@@ -603,7 +598,7 @@
   width: 100%;
   padding: 9px 14px;
   border-radius: 24px;
-  background: linear-gradient(#2a5268, #173b50);
+  background: #20485e;
   color: white;
   border: 1px solid #29495b;
   text-decoration: none;
@@ -615,7 +610,7 @@
   filter: brightness(1.08);
 }
 .design-button-rust {
-  background: linear-gradient(#c16b4d, #aa4b34);
+  background: #b65d40;
   border-color: #ae543b;
 }
 .design-button-added {
@@ -957,12 +952,11 @@
 }
 .design-about-banner {
   color: white;
-  background: linear-gradient(120deg, #28526a, #17374b);
+  background: #20485e;
 }
 .design-eco-banner {
   color: #546b2e;
-  background:
-    radial-gradient(ellipse at right, #bacb7b60, transparent 65%), #f0f3dc;
+  background: #f0f3dc;
   border: 1px solid #dde3c4;
 }
 .design-footer {
@@ -1601,9 +1595,7 @@
     object-position: 60% center;
   }
   .design-feature-shade {
-    background:
-      linear-gradient(90deg, #142619d9, #14261940),
-      linear-gradient(0deg, #14261990, transparent 70%);
+    background: #14261980;
   }
   .design-feature-badge {
     top: 15px;
@@ -2309,7 +2301,7 @@
 }
 :is(.dark, .sand-dark, .sage-dark, .blue-dark) .design-cart,
 :is(.dark, .sand-dark, .sage-dark, .blue-dark) .design-day {
-  background: linear-gradient(130deg, #233239, #1c282e);
+  background: #1f2e34;
   border-color: var(--dp-line);
 }
 :is(.dark, .sand-dark, .sage-dark, .blue-dark)
@@ -2392,13 +2384,12 @@
   color: #c4d7a5;
 }
 :is(.dark, .sand-dark, .sage-dark, .blue-dark) .design-eco-banner {
-  background:
-    radial-gradient(ellipse at right, #536b3550, transparent 65%), #263321;
+  background: #263321;
   border-color: #4d6444;
   color: #c4d7a5;
 }
 :is(.dark, .sand-dark, .sage-dark, .blue-dark) .design-deadline {
-  background: linear-gradient(120deg, #9a5138, #713c2e);
+  background: #864733;
 }
 :is(.dark, .sand-dark, .sage-dark, .blue-dark)
   :is(

@@ -10,21 +10,6 @@ export function WinterLunchArt() {
       className="login-lunch-art"
     >
       <defs>
-        <filter
-          id={`${id}-shadow`}
-          x="-30%"
-          y="-30%"
-          width="160%"
-          height="180%"
-        >
-          <feDropShadow
-            dx="0"
-            dy="12"
-            stdDeviation="14"
-            floodColor="#223e2d"
-            floodOpacity=".13"
-          />
-        </filter>
         <linearGradient
           id={`${id}-plate`}
           x1="185"
@@ -37,15 +22,7 @@ export function WinterLunchArt() {
           <stop offset="1" stopColor="var(--login-plate-edge)" />
         </linearGradient>
       </defs>
-      <ellipse
-        cx="275"
-        cy="286"
-        rx="132"
-        ry="20"
-        fill="#1b3722"
-        opacity=".06"
-      />
-      <g filter={`url(#${id}-shadow)`}>
+      <g>
         <circle cx="275" cy="175" r="124" fill={`url(#${id}-plate)`} />
         <circle cx="275" cy="175" r="108" stroke="#c3c2a7" strokeOpacity=".5" />
         <circle cx="275" cy="175" r="88" fill="var(--login-plate-center)" />
@@ -134,7 +111,6 @@ export function WinterLunchArt() {
       <circle cx="478" cy="86" r="3" fill="#b3914f" opacity=".7" />
       <circle cx="65" cy="184" r="2.5" fill="#b3914f" opacity=".7" />
       <g transform="translate(407 239)">
-        <ellipse cx="30" cy="41" rx="41" ry="8" fill="#1b3722" opacity=".08" />
         <path
           d="M52 6h8c18 0 18 24 0 24h-7"
           stroke="var(--login-cup)"

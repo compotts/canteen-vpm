@@ -116,7 +116,6 @@
     "helpClose": "Got it",
     "winter": {
       "credentials": "Sign in with the username and password for your canteen account.",
-      "footer": "Good lunches and cozy holidays",
       "legacy": "Previous interface"
     }
   },
@@ -452,7 +451,7 @@
     },
     "allergenDescription": "Icons highlight the listed allergens. Open a dish to see more information about its ingredients.",
     "unknownAllergens": "Allergen information has not been provided yet. Missing icons do not mean a dish is free of allergens.",
-    "about": "About the canteen project :)",
+    "about": "A student idea for the whole school",
     "ecoTitle": "ECO CHOICE",
     "dishCount": "{count, plural, one {# dish} other {# dishes}}",
     "orderHint": "Adjust portions and save your order to send it to the canteen.",
@@ -499,7 +498,8 @@
       "title": "Appearance",
       "light": "Light",
       "dark": "Dark"
-    }
+    },
+    "aboutSubtitle": "Discover the FOOD DATA LAB project"
   },
   "interface": {
     "title": "Interface",

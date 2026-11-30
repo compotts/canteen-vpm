@@ -17,11 +17,7 @@
   flex-direction: column;
   width: 100%;
   overflow: clip;
-  background-image: radial-gradient(
-    ellipse at 5% 70%,
-    #d8dfc338,
-    transparent 48%
-  );
+  background-image: none;
 }
 .login-header,
 .login-footer,
@@ -116,9 +112,7 @@
   border: 1px solid var(--dp-line);
   border-radius: 28px;
   background: var(--dp-card);
-  box-shadow:
-    0 16px 60px #342a1810,
-    0 3px 8px #342a1804;
+  box-shadow: none;
 }
 .login-card-decoration {
   position: absolute;
@@ -177,11 +171,13 @@
   background: var(--login-field);
   transition:
     border-color 160ms ease,
-    box-shadow 160ms ease;
+    outline-color 160ms ease;
 }
 .login-input-wrap:focus-within {
   border-color: var(--login-pine);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--login-pine) 15%, transparent);
+  outline: 2px solid var(--login-pine);
+  outline-offset: 2px;
+  box-shadow: none;
 }
 .login-input-wrap > svg {
   flex-shrink: 0;
@@ -253,7 +249,7 @@
   color: white;
   font-size: 14px !important;
   font-weight: 700 !important;
-  box-shadow: 0 4px 12px #193f5315;
+  box-shadow: none;
 }
 .login-submit > svg:last-child:not(.login-spinner) {
   margin-left: auto;
@@ -301,7 +297,7 @@
 .login-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 18px;
   padding: 18px 48px calc(24px + env(safe-area-inset-bottom, 0px));
   color: var(--dp-muted);
@@ -395,14 +391,10 @@
   --login-gold: #d8b776;
   --login-error-bg: #402921;
   --login-error-ink: #f5b8a6;
-  background-image: radial-gradient(
-    ellipse at 5% 70%,
-    #34442c30,
-    transparent 48%
-  );
+  background-image: none;
 }
 :is(.dark, .sand-dark, .sage-dark, .blue-dark) .login-card {
-  box-shadow: 0 16px 60px #00000020;
+  box-shadow: none;
 }
 @media (prefers-reduced-motion: no-preference) {
   .login-illustration,
@@ -552,4 +544,8 @@
   .login-card {
     padding-inline: 20px;
   }
+}
+
+.design-login .design-dialog {
+  box-shadow: none;
 }

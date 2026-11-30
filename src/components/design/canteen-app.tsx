@@ -52,9 +52,8 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { NotificationSettings } from "@/components/notification-settings";
 import {
   canteenTime,
-  addMenuDays,
   isMenuDateOpen,
-  menuWeek,
+  menuCalendarDays,
   suggestedMenuDate,
 } from "@/lib/menu-dates";
 import { loadMenuArchive } from "@/lib/api/menu-archive";
@@ -163,14 +162,15 @@ export function CanteenApp() {
   }, []);
   const today = canteenTime(clock).date;
   const availableDate = availableArchive?.date ?? suggestedMenuDate(clock);
-  const tomorrow = addMenuDays(today, 1);
-  const lastVisibleDate = availableDate > tomorrow ? availableDate : tomorrow;
-  const week = menuWeek(availableDate, weekOffset);
-  const days = week.filter((day) => day <= lastVisibleDate);
-  while (days.length && days.length < 5) days.unshift(addMenuDays(days[0], -1));
+  const visibleWeekOffset = menuCalendarDays(availableDate, weekOffset, today)
+    .length
+    ? weekOffset
+    : 0;
+  const days = menuCalendarDays(availableDate, visibleWeekOffset, today);
   const canGoForward =
-    menuWeek(availableDate, weekOffset + 1)[0] <= lastVisibleDate;
-  const canGoBack = weekOffset > -52;
+    menuCalendarDays(availableDate, visibleWeekOffset + 1, today).length > 0;
+  const canGoBack =
+    menuCalendarDays(availableDate, visibleWeekOffset - 1, today).length > 0;
   const dateCanBeOrdered = isMenuDateOpen(date, availableDate, clock);
   const selectedArchive = archive.menus.find((entry) => entry.date === date);
   const getDishName = (dish: DesignDish) => dish.name ?? dish.sourceName;
@@ -233,7 +233,7 @@ export function CanteenApp() {
     return () => clearInterval(timer);
   }, []);
 
-  const archiveFrom = days[0] ?? week[0];
+  const archiveFrom = days[0] ?? today;
   const archiveTo = days[days.length - 1] ?? archiveFrom;
   useEffect(() => {
     const controller = new AbortController();
@@ -327,10 +327,8 @@ export function CanteenApp() {
   }, [featuredPaused, modal, detail, featuredDishes.length]);
 
   const changeWeek = (delta: number) => {
-    const offset = weekOffset + delta;
-    const next = menuWeek(availableDate, offset).filter(
-      (day) => day <= lastVisibleDate,
-    );
+    const offset = visibleWeekOffset + delta;
+    const next = menuCalendarDays(availableDate, offset, today);
     if (!next.length) return;
     setWeekOffset(offset);
     setDate(
@@ -783,7 +781,7 @@ export function CanteenApp() {
           <div className="design-feature-row">
             <section
               className="design-feature"
-              aria-label={t("todayChoice")}
+              aria-label={t("nav.menu")}
               onMouseEnter={() => setFeaturedPaused(true)}
               onMouseLeave={() => setFeaturedPaused(false)}
               onFocusCapture={() => setFeaturedPaused(true)}
@@ -808,10 +806,6 @@ export function CanteenApp() {
                 )}
               </button>
               <div className="design-feature-shade" />
-              <span className="design-feature-badge">
-                <span>✦</span>
-                {t("todayChoice")}
-              </span>
               <div className="design-feature-copy">
                 <span className="design-eyebrow">
                   {formatDate(availableDate, {
@@ -1246,6 +1240,7 @@ export function CanteenApp() {
             <Info size={29} />
             <span>
               <strong>{t("about")}</strong>
+              <small>{t("aboutSubtitle")}</small>
             </span>
             <ArrowRight size={22} />
           </button>

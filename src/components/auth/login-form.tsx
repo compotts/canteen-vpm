@@ -237,10 +237,6 @@ export function LoginForm() {
         </section>
       </main>
       <footer className="login-footer">
-        <span>
-          <Snowflake size={13} aria-hidden="true" />
-          {t("login.winter.footer")}
-        </span>
         <Link href="/old-design" prefetch={false}>
           {t("login.winter.legacy")}
           <ArrowRight size={14} aria-hidden="true" />
