@@ -542,19 +542,18 @@ export function CanteenApp() {
         <ul className="design-cart-list">
           {cartItems.map((dish) => (
             <li key={dish.id}>
-              {full && dish.photo && (
-                <img src={dish.photo} alt="" className="design-cart-photo" />
-              )}
-              <div className="design-cart-name">
-                <strong>{getDishName(dish)}</strong>
-                <span>
-                  {cart[dish.id]} {t("portions")} ·{" "}
-                  {getDishWeight(dish, cart[dish.id])}
-                </span>
+              <div className="design-cart-item-main">
+                {full && dish.photo && (
+                  <img src={dish.photo} alt="" className="design-cart-photo" />
+                )}
+                <div className="design-cart-name">
+                  <strong>{getDishName(dish)}</strong>
+                  <span>
+                    {cart[dish.id]} {t("portions")} ·{" "}
+                    {getDishWeight(dish, cart[dish.id])}
+                  </span>
+                </div>
               </div>
-              <strong className="design-price">
-                {money(Math.round(dish.cents * cart[dish.id]))}
-              </strong>
               <button
                 type="button"
                 className="design-icon-button"
@@ -564,31 +563,36 @@ export function CanteenApp() {
               >
                 <X size={16} />
               </button>
-              {full && (
-                <div className="design-cart-stepper">
-                  <button
-                    type="button"
-                    disabled={!orderable}
-                    onClick={() =>
-                      changeCart(dish.id, Math.max(0, cart[dish.id] - 0.5))
-                    }
-                    aria-label={t("decrease", { name: getDishName(dish) })}
-                  >
-                    <Minus size={16} />
-                  </button>
-                  <span>{cart[dish.id]}</span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      changeCart(dish.id, Math.min(20, cart[dish.id] + 0.5))
-                    }
-                    disabled={!orderable || cart[dish.id] >= 20}
-                    aria-label={t("increase", { name: getDishName(dish) })}
-                  >
-                    <Plus size={16} />
-                  </button>
-                </div>
-              )}
+              <div className="design-cart-item-summary">
+                <strong className="design-price">
+                  {money(Math.round(dish.cents * cart[dish.id]))}
+                </strong>
+                {full && (
+                  <div className="design-cart-stepper">
+                    <button
+                      type="button"
+                      disabled={!orderable}
+                      onClick={() =>
+                        changeCart(dish.id, Math.max(0, cart[dish.id] - 0.5))
+                      }
+                      aria-label={t("decrease", { name: getDishName(dish) })}
+                    >
+                      <Minus size={16} />
+                    </button>
+                    <span>{cart[dish.id]}</span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        changeCart(dish.id, Math.min(20, cart[dish.id] + 0.5))
+                      }
+                      disabled={!orderable || cart[dish.id] >= 20}
+                      aria-label={t("increase", { name: getDishName(dish) })}
+                    >
+                      <Plus size={16} />
+                    </button>
+                  </div>
+                )}
+              </div>
             </li>
           ))}
         </ul>
