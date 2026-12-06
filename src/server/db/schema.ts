@@ -1,3 +1,5 @@
+import type { Allergen } from "@/lib/allergens";
+import type { UpdateText } from "@/types/api";
 import type { UpdateVersionColor } from "@/lib/update-version";
 import {
   index,
@@ -252,6 +254,23 @@ export const siteContent = pgTable("site_content", {
   textEn: text("text_en").notNull().default(""),
   updatedBy: text("updated_by"),
   updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+
+export const dishInformation = pgTable("dish_information", {
+  dishKey: text("dish_key").primaryKey(),
+  allergens: jsonb("allergens").$type<Allergen[] | null>(),
+  ingredients: jsonb("ingredients")
+    .$type<UpdateText>()
+    .notNull()
+    .default({ lt: "", ru: "", en: "" }),
+  allergenNotes: jsonb("allergen_notes")
+    .$type<Partial<Record<Allergen, UpdateText>>>()
+    .notNull()
+    .default({}),
+  updatedBy: text("updated_by").notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true, precision: 3 })
     .notNull()
     .defaultNow(),
 });

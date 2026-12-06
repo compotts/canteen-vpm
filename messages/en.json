@@ -264,7 +264,8 @@
         "admin_login": "Admin sign in",
         "admin_logout": "Admin sign out",
         "content_update": "Site content updated",
-        "notification_broadcast": "Notification broadcast"
+        "notification_broadcast": "Notification broadcast",
+        "dish_information_update": "Update ingredients and allergens"
       }
     },
     "title": "Admin · Updates",
@@ -278,7 +279,8 @@
       "feedback": "Feedback",
       "admins": "Admins",
       "logs": "Activity",
-      "content": "Site content"
+      "content": "Site content",
+      "allergens": "Dish database"
     },
     "feedback": {
       "loading": "Loading feedback…",
@@ -365,7 +367,8 @@
       "dishes": "Dish catalog",
       "photos": "Photos",
       "feedback": "Feedback",
-      "logs": "View activity log"
+      "logs": "View activity log",
+      "allergens": "Ingredients and allergens"
     },
     "content": {
       "title": "Admin · Site content",
@@ -403,7 +406,8 @@
       "home": "Home",
       "menu": "Menu",
       "orders": "My lunch",
-      "history": "History"
+      "history": "History",
+      "database": "Dish database"
     },
     "heroTitle": "What’s for lunch",
     "orderUntil": "Order before",
@@ -452,12 +456,22 @@
     "resetFilters": "Show all dishes",
     "allergenTitle": "Allergens",
     "allergens": {
-      "gluten": "Gluten",
+      "gluten": "Cereals containing gluten",
+      "crustaceans": "Crustaceans",
       "eggs": "Eggs",
+      "fish": "Fish",
+      "peanuts": "Peanuts",
+      "soybeans": "Soybeans",
       "milk": "Milk",
-      "nuts": "Nuts"
+      "nuts": "Tree nuts",
+      "celery": "Celery",
+      "mustard": "Mustard",
+      "sesame": "Sesame seeds",
+      "sulphites": "Sulphur dioxide and sulphites",
+      "lupin": "Lupin",
+      "molluscs": "Molluscs"
     },
-    "allergenDescription": "Icons highlight the listed allergens. Open a dish to see more information about its ingredients.",
+    "allergenDescription": "14 categories under EU Regulation No 1169/2011. Select a category to learn more.",
     "unknownAllergens": "Allergen information has not been provided yet. Missing icons do not mean a dish is free of allergens.",
     "about": "A student idea for the whole school",
     "ecoTitle": "ECO CHOICE",
@@ -490,7 +504,7 @@
     "infoLoading": "Loading…",
     "infoError": "Could not load this information. Please try again.",
     "contentEmpty": "This section has not been filled in yet.",
-    "allergenNote": "Please confirm ingredients and possible allergens with the canteen.",
+    "allergenNote": "Ingredient and allergen information is supplied by the canteen. Recipe changes require a review. Missing labels do not guarantee the absence of allergens.",
     "sending": "Sending…",
     "saveError": "Could not save your order. Check your connection and try again.",
     "resultUnknown": "The canteen did not confirm the result. Reload the page and check your order before submitting again.",
@@ -521,11 +535,77 @@
     "newsIntro": "We keep improving the app to make it easier to use.",
     "newsMission": "Create. Test. Improve.",
     "orderRestoreLoading": "Loading your saved order…",
-    "orderRestoreError": "Could not restore your saved order. Refresh the data before saving."
+    "orderRestoreError": "Could not restore your saved order. Refresh the data before saving.",
+    "allergenDescriptions": {
+      "gluten": "Wheat, rye, barley, oats, spelt and other cereals listed in the regulation, and their products. The specific cereal is stated in the ingredients or note.",
+      "crustaceans": "Shrimp, crabs, crayfish and other crustaceans, and their products.",
+      "eggs": "Eggs and their products, including egg ingredients in sauces and baked goods.",
+      "fish": "Fish and their products.",
+      "peanuts": "Peanuts and their products. This is a separate category from tree nuts.",
+      "soybeans": "Soybeans and their products, subject to the exemptions in the regulation.",
+      "milk": "Milk and milk products, including lactose, butter, sour cream and cheese. They share one allergen category.",
+      "nuts": "Almonds, hazelnuts, walnuts, cashews, pecans, Brazil nuts, pistachios and macadamias. The specific nut is stated in the ingredients or note.",
+      "celery": "Celery and its products, including ingredients in stocks and seasonings.",
+      "mustard": "Mustard and its products, including sauces and dressings.",
+      "sesame": "Sesame seeds and their products, including sesame paste.",
+      "sulphites": "Sulphur dioxide and sulphites at concentrations above 10 mg/kg or 10 mg/l, expressed as total SO₂.",
+      "lupin": "Lupin and its products, including lupin flour.",
+      "molluscs": "Mussels, oysters, squid, octopus and other molluscs, and their products."
+    },
+    "ingredientsTitle": "Ingredients",
+    "unknownIngredients": "Ingredients have not been provided yet.",
+    "noDeclaredAllergens": "No allergens are marked in the information provided.",
+    "allergenLoadError": "Could not load ingredient and allergen information.",
+    "allergenSource": "VMVT allergen list"
   },
   "interface": {
     "title": "Interface",
     "new": "New",
     "old": "Previous"
+  },
+  "dishDatabase": {
+    "title": "Dish database",
+    "intro": "Ingredients and declared allergens for all dishes. Select an allergen to read more.",
+    "adminIntro": "A combined list of catalog dishes and translations. Use information from the canteen or recipe sheets.",
+    "dish": "Dish",
+    "allergens": "Allergens",
+    "ingredients": "Ingredients",
+    "search": "Search dishes in any language",
+    "filter": "Dish filter",
+    "all": "All dishes",
+    "unknown": "Allergens not reviewed",
+    "noIngredients": "No ingredients",
+    "notProvided": "Not provided",
+    "empty": "No dishes found",
+    "count": "Showing {count} of {total}",
+    "loading": "Loading dishes…",
+    "loadError": "Could not load the dish database.",
+    "retry": "Try again",
+    "refresh": "Refresh list",
+    "edit": "Edit",
+    "editDish": "Edit: {name}",
+    "editorHint": "Information is linked to the dish with this original name. Review the ingredients and allergens again when the recipe changes.",
+    "reviewed": "Allergen information checked against canteen data",
+    "reviewedHint": "Without this mark the list is considered unknown. A reviewed empty list only means that no allergens are marked in the provided information.",
+    "notes": "Allergen notes",
+    "notesHint": "Optional. Specify the cereal, nut or ingredient, for example sour cream in the Milk category. Visitors can expand an allergen to read this text.",
+    "save": "Save information",
+    "saving": "Saving…",
+    "saved": "Dish information saved",
+    "cancel": "Cancel",
+    "saveError": "Could not save the information. Please try again.",
+    "conflict": "Another administrator has changed this entry. Close the editor, refresh the list and open the dish again.",
+    "back": "Back to administration",
+    "forbidden": "This page requires a separate permission to edit ingredients and allergens.",
+    "languages": {
+      "lt": "Lithuanian",
+      "ru": "Russian",
+      "en": "English"
+    },
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {page} of {total}",
+    "disclaimer": "Information is supplied by the canteen. Missing information does not mean allergens are absent.",
+    "scrollHint": "Scroll the table sideways to see all columns."
   }
 }

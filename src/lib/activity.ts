@@ -3,6 +3,7 @@ export const ACTIVITY_ACTIONS = [
   "history_save",
   "history_update",
   "history_delete",
+  "dish_information_update",
   "dish_create",
   "dish_update",
   "dish_delete",

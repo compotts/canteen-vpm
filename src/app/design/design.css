@@ -2695,3 +2695,31 @@
   color: var(--dp-muted);
   font-size: 11px;
 }
+
+.design-database-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 18px;
+  color: var(--dp-blue);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.design-ingredients {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+  margin-bottom: 20px !important;
+}
+.design-dialog .dish-allergen-details {
+  margin-top: 12px;
+}
+.design-allergen-legend {
+  flex-wrap: wrap;
+}
+.design-allergen-row {
+  flex-wrap: wrap;
+  min-height: 26px;
+  height: auto;
+}

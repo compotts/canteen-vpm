@@ -389,3 +389,200 @@ body {
   background: #472c2b;
   color: #f1b7a9;
 }
+
+.dish-allergen-details {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+.dish-allergen-details details {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+.dish-allergen-details summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1.5;
+  list-style: none;
+}
+.dish-allergen-details summary::-webkit-details-marker {
+  display: none;
+}
+.dish-allergen-details summary::after {
+  content: "+";
+  margin-left: auto;
+}
+.dish-allergen-details details[open] > summary::after {
+  content: "−";
+}
+.dish-allergen-details summary > svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.dish-allergen-details details > div {
+  padding: 0 10px 10px;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.dish-allergen-details p {
+  margin: 0;
+}
+.dish-allergen-details .dish-allergen-note {
+  margin-top: 9px;
+  white-space: pre-wrap;
+  font-weight: 500;
+}
+.dish-database {
+  min-width: 0;
+  font-size: 14px;
+}
+.dish-database-intro {
+  margin: 0 0 20px;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+.dish-database-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.dish-database-toolbar > label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 240px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-card);
+}
+.dish-database-toolbar input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+.dish-database-toolbar select,
+.dish-database-toolbar > button {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-card);
+  color: var(--text);
+  max-width: 100%;
+}
+.dish-database-count {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.dish-database-scroll {
+  position: relative;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.dish-database-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  text-align: left;
+  background: var(--bg-card);
+}
+.dish-database-table th,
+.dish-database-table td {
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.dish-database-table thead th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--hover);
+}
+.dish-database-table tbody th {
+  width: 27%;
+  min-width: 170px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.dish-database-table tbody td {
+  min-width: 220px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.dish-database-table tbody td:last-child:has(.dish-database-edit) {
+  min-width: 130px;
+}
+.dish-database-table small {
+  display: block;
+  margin-top: 6px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.dish-database-ingredients {
+  white-space: pre-wrap;
+}
+.dish-database-table tr:last-child > * {
+  border-bottom: 0;
+}
+.dish-database-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 12px;
+}
+.dish-information-editor,
+.dish-information-anchor {
+  scroll-margin-top: 100px;
+}
+.dish-database-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 12px;
+}
+.dish-database-pagination button {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+.dish-database-pagination button:disabled {
+  opacity: 0.4;
+}
+.dish-database-disclaimer {
+  margin: -10px 0 20px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.dish-database-scroll-hint {
+  display: none;
+  color: var(--text-muted);
+  font-size: 11px;
+  margin: 0 0 8px;
+}
+.dish-database-edit {
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .dish-database-scroll-hint {
+    display: block;
+  }
+}

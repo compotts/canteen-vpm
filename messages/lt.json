@@ -264,7 +264,8 @@
         "admin_login": "Prisijungimas prie administravimo",
         "admin_logout": "Atsijungimas nuo administravimo",
         "content_update": "Svetainės teksto keitimas",
-        "notification_broadcast": "Pranešimų siuntimas visiems"
+        "notification_broadcast": "Pranešimų siuntimas visiems",
+        "dish_information_update": "Sudėties ir alergenų keitimas"
       }
     },
     "title": "Admin · Atnaujinimai",
@@ -278,7 +279,8 @@
       "feedback": "Pranešimai",
       "admins": "Administratoriai",
       "logs": "Žurnalas",
-      "content": "Svetainės tekstai"
+      "content": "Svetainės tekstai",
+      "allergens": "Patiekalų duomenų bazė"
     },
     "feedback": {
       "loading": "Kraunami pranešimai…",
@@ -365,7 +367,8 @@
       "dishes": "Patiekalų katalogas",
       "photos": "Nuotraukos",
       "feedback": "Pranešimai",
-      "logs": "Žurnalo peržiūra"
+      "logs": "Žurnalo peržiūra",
+      "allergens": "Sudėtis ir alergenai"
     },
     "content": {
       "title": "Administravimas · Svetainės tekstai",
@@ -403,7 +406,8 @@
       "home": "Pradžia",
       "menu": "Meniu",
       "orders": "Mano pietūs",
-      "history": "Istorija"
+      "history": "Istorija",
+      "database": "Patiekalų duomenų bazė"
     },
     "heroTitle": "Ką valgysime",
     "orderUntil": "Užsakymai iki",
@@ -452,12 +456,22 @@
     "resetFilters": "Rodyti visus patiekalus",
     "allergenTitle": "Alergenai",
     "allergens": {
-      "gluten": "Glitimas",
+      "gluten": "Glitimo turintys javai",
+      "crustaceans": "Vėžiagyviai",
       "eggs": "Kiaušiniai",
+      "fish": "Žuvys",
+      "peanuts": "Žemės riešutai",
+      "soybeans": "Sojų pupelės",
       "milk": "Pienas",
-      "nuts": "Riešutai"
+      "nuts": "Riešutai",
+      "celery": "Salierai",
+      "mustard": "Garstyčios",
+      "sesame": "Sezamo sėklos",
+      "sulphites": "Sieros dioksidas ir sulfitai",
+      "lupin": "Lubinai",
+      "molluscs": "Moliuskai"
     },
-    "allergenDescription": "Piktogramos padeda pastebėti nurodytus alergenus. Atidaryk patiekalą ir peržiūrėk daugiau informacijos apie jo sudėtį.",
+    "allergenDescription": "14 kategorijų pagal ES reglamentą Nr. 1169/2011. Paspausk kategoriją ir sužinok daugiau.",
     "unknownAllergens": "Informacija apie alergenus dar nepateikta. Ženkliukų nebuvimas nereiškia, kad alergenų nėra.",
     "about": "Mokinių idėja – visos mokyklos naudai",
     "ecoTitle": "ECO CHOICE",
@@ -490,7 +504,7 @@
     "infoLoading": "Įkeliama…",
     "infoError": "Nepavyko įkelti informacijos. Pabandykite dar kartą.",
     "contentEmpty": "Šis skyrius dar neužpildytas.",
-    "allergenNote": "Patiekalo sudėtį ir galimus alergenus pasitikslinkite valgykloje.",
+    "allergenNote": "Sudėties ir alergenų informaciją pateikia valgykla. Pasikeitus receptūrai, informaciją reikia patikrinti. Žymų nebuvimas negarantuoja, kad alergenų nėra.",
     "sending": "Siunčiama…",
     "saveError": "Nepavyko išsaugoti užsakymo. Patikrink ryšį ir bandyk dar kartą.",
     "resultUnknown": "Valgykla nepatvirtino rezultato. Prieš siųsdamas dar kartą, perkrauk puslapį ir patikrink užsakymą.",
@@ -521,11 +535,77 @@
     "newsIntro": "Nuolat tobuliname sistemą, kad ja naudotis būtų dar patogiau.",
     "newsMission": "Kuriame. Testuojame. Tobuliname.",
     "orderRestoreLoading": "Įkeliamas išsaugotas užsakymas…",
-    "orderRestoreError": "Nepavyko atkurti išsaugoto užsakymo. Prieš išsaugodamas atnaujink duomenis."
+    "orderRestoreError": "Nepavyko atkurti išsaugoto užsakymo. Prieš išsaugodamas atnaujink duomenis.",
+    "allergenDescriptions": {
+      "gluten": "Kviečiai, rugiai, miežiai, avižos, spelta ir kiti reglamente nurodyti javai bei jų produktai. Konkretūs javai nurodomi sudėtyje arba pastaboje.",
+      "crustaceans": "Krevetės, krabai, vėžiai ir kiti vėžiagyviai bei jų produktai.",
+      "eggs": "Kiaušiniai ir jų produktai, įskaitant padažų ir kepinių sudedamąsias dalis.",
+      "fish": "Žuvys ir jų produktai.",
+      "peanuts": "Žemės riešutai ir jų produktai. Tai atskira kategorija nuo kitų riešutų.",
+      "soybeans": "Sojų pupelės ir jų produktai, atsižvelgiant į reglamento išimtis.",
+      "milk": "Pienas ir pieno produktai, įskaitant laktozę, sviestą, grietinę ir sūrį. Jiems taikoma viena kategorija.",
+      "nuts": "Migdolai, lazdynų, graikiniai, anakardžių, pekano, braziliniai riešutai, pistacijos ir makadamijos. Konkretūs riešutai nurodomi sudėtyje arba pastaboje.",
+      "celery": "Salierai ir jų produktai, įskaitant sultinių ir prieskonių sudedamąsias dalis.",
+      "mustard": "Garstyčios ir jų produktai, įskaitant padažus ir užpilus.",
+      "sesame": "Sezamo sėklos ir jų produktai, įskaitant sezamų pastą.",
+      "sulphites": "Sieros dioksidas ir sulfitai, kurių koncentracija didesnė kaip 10 mg/kg arba 10 mg/l, skaičiuojant bendrą SO₂.",
+      "lupin": "Lubinai ir jų produktai, įskaitant lubinų miltus.",
+      "molluscs": "Midijos, austrės, kalmarai, aštuonkojai ir kiti moliuskai bei jų produktai."
+    },
+    "ingredientsTitle": "Sudėtis",
+    "unknownIngredients": "Patiekalo sudėtis dar nenurodyta.",
+    "noDeclaredAllergens": "Pateiktoje informacijoje alergenai nepažymėti.",
+    "allergenLoadError": "Nepavyko įkelti sudėties ir alergenų informacijos.",
+    "allergenSource": "VMVT alergenų sąrašas"
   },
   "interface": {
     "title": "Sąsaja",
     "new": "Nauja",
     "old": "Ankstesnė"
+  },
+  "dishDatabase": {
+    "title": "Patiekalų duomenų bazė",
+    "intro": "Visų patiekalų sudėtis ir nurodyti alergenai. Paspausk alergeną ir perskaityk paaiškinimą.",
+    "adminIntro": "Bendras katalogo ir vertimų patiekalų sąrašas. Informaciją pildyk pagal valgyklos duomenis arba technologines korteles.",
+    "dish": "Patiekalas",
+    "allergens": "Alergenai",
+    "ingredients": "Sudėtis",
+    "search": "Ieškoti patiekalo bet kuria kalba",
+    "filter": "Patiekalų filtras",
+    "all": "Visi patiekalai",
+    "unknown": "Alergenai nepatikrinti",
+    "noIngredients": "Be sudėties",
+    "notProvided": "Nenurodyta",
+    "empty": "Patiekalų nerasta",
+    "count": "Rodoma {count} iš {total}",
+    "loading": "Įkeliami patiekalai…",
+    "loadError": "Nepavyko įkelti patiekalų duomenų bazės.",
+    "retry": "Bandyti dar kartą",
+    "refresh": "Atnaujinti sąrašą",
+    "edit": "Redaguoti",
+    "editDish": "Redaguoti: {name}",
+    "editorHint": "Duomenys priskiriami patiekalui su šiuo originaliu pavadinimu. Pasikeitus receptūrai, dar kartą patikrink sudėtį ir alergenus.",
+    "reviewed": "Alergenų informacija patikrinta pagal valgyklos duomenis",
+    "reviewedHint": "Be šios žymos sąrašas laikomas nežinomu. Patikrintas tuščias sąrašas reiškia tik tai, kad pateiktuose duomenyse alergenai nepažymėti.",
+    "notes": "Alergenų paaiškinimai",
+    "notesHint": "Neprivaloma. Nurodyk konkrečius javus, riešutus ar ingredientą, pavyzdžiui, grietinę kategorijai „Pienas“. Paaiškinimą lankytojas matys išskleidęs alergeną.",
+    "save": "Išsaugoti informaciją",
+    "saving": "Saugoma…",
+    "saved": "Patiekalo informacija išsaugota",
+    "cancel": "Atšaukti",
+    "saveError": "Nepavyko išsaugoti informacijos. Bandyk dar kartą.",
+    "conflict": "Kitas administratorius jau pakeitė šį įrašą. Uždaryk redaktorių, atnaujink sąrašą ir vėl atidaryk patiekalą.",
+    "back": "Grįžti į administravimą",
+    "forbidden": "Šiam puslapiui reikalinga atskira sudėties ir alergenų redagavimo teisė.",
+    "languages": {
+      "lt": "Lietuvių",
+      "ru": "Rusų",
+      "en": "Anglų"
+    },
+    "previous": "Ankstesnis",
+    "next": "Kitas",
+    "page": "Puslapis {page} iš {total}",
+    "disclaimer": "Informaciją pateikia valgykla. Duomenų nebuvimas nereiškia, kad alergenų nėra.",
+    "scrollHint": "Slink lentelę į šoną, kad pamatytum visus stulpelius."
   }
 }

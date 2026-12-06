@@ -1,3 +1,4 @@
+import { ALLERGENS } from "./allergens";
 import { UPDATE_VERSION_COLORS } from "./update-version";
 import { SITE_CONTENT_KEYS } from "./site-content";
 import { z } from "zod";
@@ -156,3 +157,31 @@ export const siteContentSchema = z.object({
     en: z.string().trim().max(8000),
   }),
 });
+
+const dishTextSchema = z.object({
+  lt: z.string().trim().max(8000),
+  ru: z.string().trim().max(8000),
+  en: z.string().trim().max(8000),
+});
+
+export const dishInformationSchema = z
+  .object({
+    key: z.string().trim().min(1).max(1000),
+    allergens: z
+      .array(z.enum(ALLERGENS))
+      .max(14)
+      .refine((values) => new Set(values).size === values.length, {
+        message: "duplicate allergens",
+      })
+      .nullable(),
+    ingredients: dishTextSchema,
+    allergenNotes: z.partialRecord(z.enum(ALLERGENS), dishTextSchema),
+    updatedAt: z.iso.datetime().nullable(),
+  })
+  .refine(
+    (input) =>
+      Object.keys(input.allergenNotes).every((key) =>
+        input.allergens?.includes(key as (typeof ALLERGENS)[number])
+      ),
+    { message: "notes must belong to selected allergens" }
+  );
