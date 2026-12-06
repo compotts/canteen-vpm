@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Lora, Manrope, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import "./globals.css";
@@ -9,21 +9,27 @@ import { Providers } from "@/components/providers";
 import { AppShell } from "@/components/app-shell";
 import { APP_DESCRIPTION, APP_NAME, APP_SHORT_NAME } from "@/lib/app-metadata";
 
-const manrope = Manrope({
+const manrope = localFont({
+  src: "./fonts/manrope/variable.woff2",
   variable: "--font-design-sans",
-  subsets: ["latin", "latin-ext", "cyrillic"],
+  weight: "200 800",
+  style: "normal",
   display: "swap",
 });
-const lora = Lora({
+const lora = localFont({
+  src: "./fonts/lora/variable.woff2",
   variable: "--font-design-heading",
-  subsets: ["latin", "latin-ext", "cyrillic"],
+  weight: "400 700",
+  style: "normal",
+  adjustFontFallback: "Times New Roman",
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const jakarta = localFont({
+  src: "./fonts/plusjakartasans/variable.woff2",
   variable: "--font-sans",
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700"],
+  weight: "200 800",
+  style: "normal",
   display: "swap",
 });
 
