@@ -1,4 +1,6 @@
-export type DesignAllergen = "gluten" | "eggs" | "milk" | "nuts";
+import { ALLERGENS, type Allergen } from "@/lib/allergens";
+
+export type DesignAllergen = Allergen;
 export type DesignCategory = "all" | "main" | "sides" | "salads" | "soups";
 
 export type DesignDish = {
@@ -21,9 +23,4 @@ export const DESIGN_CATEGORIES: DesignCategory[] = [
   "salads",
   "soups",
 ];
-export const DESIGN_ALLERGENS: DesignAllergen[] = [
-  "gluten",
-  "eggs",
-  "milk",
-  "nuts",
-];
+export const DESIGN_ALLERGENS = ALLERGENS;

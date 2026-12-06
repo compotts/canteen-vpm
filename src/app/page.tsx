@@ -1,6 +1,3 @@
-import { redirectLegacy } from "@/server/interface";
-
-export default async function Page() {
-  await redirectLegacy("/");
+export default function Page() {
   return null;
 }

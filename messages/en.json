@@ -115,8 +115,7 @@
     "helpAdminEmail": "it.pagalba@vpm.lt",
     "helpClose": "Got it",
     "winter": {
-      "credentials": "Sign in with the username and password for your canteen account.",
-      "legacy": "Previous interface"
+      "credentials": "Sign in with the username and password for your canteen account."
     }
   },
   "menu": {
@@ -332,7 +331,7 @@
     "saveError": "Save error",
     "atLeastOneLanguageRequired": "Fill text in at least one language.",
     "auth": {
-      "title": "Admin sign in",
+      "title": "Admin access",
       "hint": "You are signed in as {username}. Enter the administrator password.",
       "password": "Administrator password",
       "submit": "Sign in",
@@ -401,7 +400,29 @@
       "yellow": "Yellow",
       "red": "Red"
     },
-    "updateFormatHint": "Use the first line as a title and each following nonempty line as a change."
+    "updateFormatHint": "Use the first line as a title and each following nonempty line as a change.",
+    "workspace": {
+      "title": "Canteen management",
+      "account": "Signed in as {username}",
+      "back": "Back to canteen",
+      "sections": "Admin section",
+      "choose": "Choose a section",
+      "forbiddenTitle": "Access denied",
+      "forbidden": "This section requires a separate permission.",
+      "noPermissions": "This account does not have any available sections yet.",
+      "signOutError": "Could not sign out of administration. Please try again.",
+      "descriptions": {
+        "logs": "Orders and administrator activity.",
+        "updates": "Posts in the updates list and push notification broadcasts.",
+        "announcements": "Messages for users on the home page.",
+        "content": "Texts for the project and ECO CHOICE sections.",
+        "translations": "Dish names in three languages.",
+        "allergens": "Ingredients and allergens for catalog and translation dishes.",
+        "photos": "Dish photos for the menu.",
+        "feedback": "Problem reports and suggestions from users.",
+        "admins": "Accounts, passwords and access permissions."
+      }
+    }
   },
   "design": {
     "navigation": "Navigation",
@@ -560,11 +581,6 @@
     "noDeclaredAllergens": "No allergens are marked in the information provided.",
     "allergenLoadError": "Could not load ingredient and allergen information.",
     "allergenSource": "VMVT allergen list"
-  },
-  "interface": {
-    "title": "Interface",
-    "new": "New",
-    "old": "Previous"
   },
   "dishDatabase": {
     "title": "Dish database",

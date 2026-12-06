@@ -126,9 +126,7 @@ export function LoginForm() {
             <Snowflake size={58} />
             <span>✦</span>
           </div>
-          <h1 id="login-title">
-            {t("login.title")}
-          </h1>
+          <h1 id="login-title">{t("login.title")}</h1>
           <p className="login-card-intro" id="login-description">
             {t("login.winter.credentials")}
           </p>
@@ -186,7 +184,7 @@ export function LoginForm() {
                   className="login-password-toggle"
                   onClick={() => setShowPassword((previous) => !previous)}
                   aria-label={t(
-                    showPassword ? "login.hidePassword" : "login.showPassword",
+                    showPassword ? "login.hidePassword" : "login.showPassword"
                   )}
                   aria-controls="login-password"
                   aria-pressed={showPassword}
@@ -235,12 +233,6 @@ export function LoginForm() {
           </button>
         </section>
       </main>
-      <footer className="login-footer">
-        <Link href="/old-design" prefetch={false}>
-          {t("login.winter.legacy")}
-          <ArrowRight size={14} aria-hidden="true" />
-        </Link>
-      </footer>
       {helpOpen && (
         <DesignDialog title={t("login.helpTitle")} onClose={closeHelp}>
           <div className="login-help-content">

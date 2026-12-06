@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { ShieldCheck } from "lucide-react";
+import { ArrowRight, LockKeyhole, ShieldCheck } from "lucide-react";
 import { openAdminSession } from "@/lib/api/admin";
 import { ApiError } from "@/lib/api/client";
 import { getStoredUsername } from "@/lib/user-storage";
@@ -12,87 +12,73 @@ import { ErrorBanner } from "./error-banner";
 export function AdminLogin() {
   const t = useTranslations();
   const { refresh } = useAdminSession();
-
-  const describe = (err: unknown): string => {
-    if (!(err instanceof ApiError)) return t("status.loginUnavailable");
-    if (err.status === 401) return t("admin.auth.error");
-    if (err.status === 429) {
-      const minutes = Number(err.details?.retryAfterMinutes) || 1;
-      return t("admin.auth.throttled", { minutes });
-    }
-    return t("status.loginUnavailable");
-  };
-
-  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const busy = useRef(false);
 
-  useEffect(() => {
-    setUsername(getStoredUsername());
-  }, []);
+  const describe = (error: unknown) => {
+    if (!(error instanceof ApiError)) return t("status.loginUnavailable");
+    if (error.status === 401) return t("admin.auth.error");
+    if (error.status === 429)
+      return t("admin.auth.throttled", {
+        minutes: Number(error.details?.retryAfterMinutes) || 1,
+      });
+    return t("status.loginUnavailable");
+  };
 
-  const handleSubmit = async (event: React.FormEvent) => {
+  const submit = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (busy.current || !password) return;
+    busy.current = true;
     setSubmitting(true);
     setError(null);
-
     try {
       await openAdminSession(password);
       setPassword("");
       await refresh();
-    } catch (err) {
-      setError(describe(err));
+    } catch (error) {
+      setError(describe(error));
     } finally {
+      busy.current = false;
       setSubmitting(false);
     }
   };
 
   return (
-    <div className="max-w-md mx-auto w-full">
-      <div className="surface rounded-[var(--radius-lg)] p-5 animate-rise">
-        <div className="flex items-center gap-2 mb-3">
-          <ShieldCheck
-            className="w-5 h-5 text-[var(--text-muted)]"
-            aria-hidden="true"
-          />
-          <h1 className="text-lg font-semibold text-[var(--text)] m-0">
-            {t("admin.auth.title")}
-          </h1>
-        </div>
-
-        <p className="text-sm text-[var(--text-muted)] leading-relaxed m-0 mb-4">
-          {t("admin.auth.hint", { username: username || "?" })}
-        </p>
-
-        <ErrorBanner message={error} />
-
-        <form onSubmit={handleSubmit}>
-          <label
-            htmlFor="admin-password"
-            className="block text-sm font-medium mb-1.5 text-[var(--text)]"
-          >
-            {t("admin.auth.password")}
-          </label>
+    <section className="design-admin-login">
+      <div className="design-admin-login-icon">
+        <ShieldCheck size={30} strokeWidth={1.5} />
+      </div>
+      <p className="design-admin-eyebrow">{t("admin.workspace.title")}</p>
+      <h1>{t("admin.auth.title")}</h1>
+      <p className="design-admin-login-intro">
+        {t("admin.auth.hint", { username: getStoredUsername() || "?" })}
+      </p>
+      <ErrorBanner message={error} />
+      <form onSubmit={submit} aria-busy={submitting}>
+        <label htmlFor="admin-password">{t("admin.auth.password")}</label>
+        <div className="design-admin-password">
+          <LockKeyhole size={18} />
           <input
             id="admin-password"
             type="password"
             autoComplete="current-password"
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-3 py-2.5 text-sm text-[var(--text)] mb-4"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             required
+            disabled={submitting}
           />
-
-          <button
-            type="submit"
-            disabled={submitting || password.length === 0}
-            className="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-[var(--accent)] text-[var(--btn-primary-color)] text-sm font-medium border-0 cursor-pointer disabled:opacity-50"
-          >
-            {submitting ? t("admin.auth.submitting") : t("admin.auth.submit")}
-          </button>
-        </form>
-      </div>
-    </div>
+        </div>
+        <button
+          type="submit"
+          className="design-button design-button-rust"
+          disabled={submitting || !password}
+        >
+          {t(submitting ? "admin.auth.submitting" : "admin.auth.submit")}
+          <ArrowRight size={17} />
+        </button>
+      </form>
+    </section>
   );
 }

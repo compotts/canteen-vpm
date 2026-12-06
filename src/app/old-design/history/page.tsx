@@ -1,10 +1,5 @@
-import { ProtectedRoute } from "@/components/protected-route";
-import { HistoryView } from "@/components/history/history-view";
+import { permanentRedirect } from "next/navigation";
 
-export default function HistoryPage() {
-  return (
-    <ProtectedRoute>
-      <HistoryView />
-    </ProtectedRoute>
-  );
+export default function Page() {
+  permanentRedirect("/history");
 }

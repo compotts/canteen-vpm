@@ -1,13 +1,31 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { Clock, LogOut } from "lucide-react";
+import {
+  ArrowLeft,
+  Bell,
+  Database,
+  Image,
+  Languages,
+  LogOut,
+  Megaphone,
+  MessageSquare,
+  NotebookText,
+  ScrollText,
+  ShieldCheck,
+  ShieldX,
+  Users,
+} from "lucide-react";
 import { useAdminSession } from "@/components/admin-session-provider";
 import { LoadingScreen } from "@/components/loading-screen";
 import { closeAdminSession } from "@/lib/api/admin";
-import type { AdminPermission } from "@/lib/permissions";
+import { ADMIN_SECTIONS, type AdminSection } from "@/lib/admin-navigation";
+import { DishDatabase } from "@/components/dish-database";
 import { AdminLogin } from "./admin-login";
+import { AnnouncementsTab } from "./announcements-tab";
 import { UpdatesTab } from "./updates-tab";
 import { ContentTab } from "./content-tab";
 import { TranslationsTab } from "./translations-tab";
@@ -15,137 +33,179 @@ import { PhotosTab } from "./photos-tab";
 import { FeedbackTab } from "./feedback-tab";
 import { AdminsTab } from "./admins-tab";
 import { ActivityTab } from "./activity-tab";
+import { ErrorBanner } from "./error-banner";
 
-type TabId = AdminPermission | "admins" | "content";
-
-type TabDefinition = {
-  id: TabId;
-  permission: AdminPermission | null;
-  labelKey: string;
-  titleKey: string;
+const ICONS = {
+  logs: ScrollText,
+  updates: Bell,
+  announcements: Megaphone,
+  content: NotebookText,
+  translations: Languages,
+  allergens: Database,
+  photos: Image,
+  feedback: MessageSquare,
+  admins: Users,
 };
 
-const TABS: TabDefinition[] = [
-  {
-    id: "logs",
-    permission: "logs",
-    labelKey: "admin.tabs.logs",
-    titleKey: "admin.logsTitle",
-  },
-  {
-    id: "updates",
-    permission: "updates",
-    labelKey: "admin.tabs.updates",
-    titleKey: "admin.title",
-  },
-  {
-    id: "content",
-    permission: "updates",
-    labelKey: "admin.tabs.content",
-    titleKey: "admin.content.title",
-  },
-  {
-    id: "translations",
-    permission: "translations",
-    labelKey: "admin.tabs.dishes",
-    titleKey: "admin.dishesTitle",
-  },
-  {
-    id: "photos",
-    permission: "photos",
-    labelKey: "admin.tabs.photos",
-    titleKey: "admin.photosTitle",
-  },
-  {
-    id: "feedback",
-    permission: "feedback",
-    labelKey: "admin.tabs.feedback",
-    titleKey: "admin.feedbackTitle",
-  },
-  {
-    id: "admins",
-    permission: null,
-    labelKey: "admin.tabs.admins",
-    titleKey: "admin.adminsTitle",
-  },
-];
-
-const PAGE_CLASS =
-  "flex-1 max-w-[430px] md:max-w-4xl mx-auto w-full px-4 md:px-6 py-6 box-border";
-
-export function AdminView() {
+export function AdminView({ section }: { section?: AdminSection }) {
   const t = useTranslations();
-  const { ready, isAdmin, isOwner, can, refresh } = useAdminSession();
-  const [preferred, setPreferred] = useState<TabId | null>(null);
+  const router = useRouter();
+  const { ready, isAdmin, isOwner, can, refresh, session } = useAdminSession();
+  const [leaving, setLeaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   if (!ready) return <LoadingScreen />;
+  if (!isAdmin) return <AdminLogin />;
 
-  if (!isAdmin) {
-    return (
-      <div className={PAGE_CLASS}>
-        <AdminLogin />
-      </div>
-    );
-  }
-
-  const visible = TABS.filter((tab) =>
-    tab.permission === null ? isOwner : can(tab.permission),
+  const visible = ADMIN_SECTIONS.filter((entry) =>
+    entry.permission === null ? isOwner : can(entry.permission)
   );
-
-  const active = visible.find((tab) => tab.id === preferred) ?? visible[0];
+  const active = section
+    ? visible.find((entry) => entry.id === section)
+    : visible[0];
+  const ActiveIcon = active ? ICONS[active.id] : ShieldX;
 
   const signOut = async () => {
-    await closeAdminSession();
-    await refresh();
+    if (leaving) return;
+    setLeaving(true);
+    setError(null);
+    try {
+      await closeAdminSession();
+      await refresh();
+    } catch {
+      setError(t("admin.workspace.signOutError"));
+    } finally {
+      setLeaving(false);
+    }
   };
 
   return (
-    <div className={PAGE_CLASS}>
-      <div className="flex items-center justify-between gap-3 mb-6 flex-wrap">
-        <h1 className="text-xl md:text-3xl font-bold tracking-tight text-[var(--text)] m-0 flex items-center gap-2 min-w-0">
-          <Clock className="w-5 h-5 text-[var(--text-muted)]" />
-          {active ? t(active.titleKey) : t("admin.title")}
-        </h1>
-
-        <div className="flex items-center gap-2 min-w-0 max-w-full">
-          {visible.length > 1 && (
-            <div className="surface flex rounded-full p-1 min-w-0 overflow-x-auto no-scrollbar">
-              {visible.map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setPreferred(tab.id)}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-full whitespace-nowrap shrink-0 transition-colors ${
-                    active?.id === tab.id
-                      ? "bg-[var(--accent)] text-[var(--btn-primary-color)]"
-                      : "text-[var(--text-muted)] hover:bg-[var(--hover)]"
-                  }`}
+    <section className="design-admin">
+      <div className="design-admin-heading">
+        <div>
+          <p className="design-admin-eyebrow">
+            <ShieldCheck size={15} />
+            {t("admin.workspace.title")}
+          </p>
+          <p className="design-admin-account">
+            {t("admin.workspace.account", {
+              username: session?.username ?? "",
+            })}
+          </p>
+        </div>
+        <Link href="/" className="design-admin-back">
+          <ArrowLeft size={16} />
+          {t("admin.workspace.back")}
+        </Link>
+      </div>
+      <ErrorBanner message={error} />
+      <div className="design-admin-layout">
+        <aside className="design-admin-sidebar">
+          <nav aria-label={t("admin.workspace.sections")}>
+            {visible.map((entry) => {
+              const Icon = ICONS[entry.id];
+              return (
+                <Link
+                  key={entry.id}
+                  href={`/admin/${entry.id}`}
+                  aria-current={active?.id === entry.id ? "page" : undefined}
                 >
-                  {t(tab.labelKey)}
-                </button>
-              ))}
-            </div>
-          )}
-
+                  <Icon size={18} />
+                  <span>{t(entry.label)}</span>
+                </Link>
+              );
+            })}
+          </nav>
           <button
             type="button"
+            className="design-admin-signout"
             onClick={signOut}
-            aria-label={t("admin.auth.signOut")}
-            title={t("admin.auth.signOut")}
-            className="inline-flex items-center justify-center p-2 rounded-full text-red-500 hover:bg-red-500/10 border-0 bg-transparent cursor-pointer"
+            disabled={leaving}
           >
-            <LogOut className="w-4 h-4" />
+            <LogOut size={17} />
+            {t("admin.auth.signOut")}
           </button>
+        </aside>
+        <div className="design-admin-content">
+          <div className="design-admin-mobile-controls">
+            {visible.length > 0 && (
+              <label>
+                <span>{t("admin.workspace.sections")}</span>
+                <select
+                  aria-label={t("admin.workspace.sections")}
+                  value={active?.id ?? ""}
+                  onChange={(event) =>
+                    router.push(`/admin/${event.target.value}`)
+                  }
+                >
+                  {!active && (
+                    <option value="" disabled>
+                      {t("admin.workspace.choose")}
+                    </option>
+                  )}
+                  {visible.map((entry) => (
+                    <option key={entry.id} value={entry.id}>
+                      {t(entry.label)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            <button
+              type="button"
+              className="design-admin-signout"
+              onClick={signOut}
+              disabled={leaving}
+              aria-label={t("admin.auth.signOut")}
+            >
+              <LogOut size={18} />
+            </button>
+          </div>
+          <header className="design-admin-section-heading">
+            <span>
+              <ActiveIcon size={22} />
+            </span>
+            <div>
+              <h1>
+                {active ? t(active.label) : t("admin.workspace.forbiddenTitle")}
+              </h1>
+              <p>
+                {active
+                  ? t(`admin.workspace.descriptions.${active.id}`)
+                  : t(
+                      section
+                        ? "admin.workspace.forbidden"
+                        : "admin.workspace.noPermissions"
+                    )}
+              </p>
+            </div>
+          </header>
+          {!active ? (
+            <div className="design-admin-empty" role="alert">
+              <ShieldX size={32} />
+              <p>
+                {t(
+                  section
+                    ? "admin.workspace.forbidden"
+                    : "admin.workspace.noPermissions"
+                )}
+              </p>
+            </div>
+          ) : (
+            <div className="design-admin-panel" key={active.id}>
+              {active.id === "announcements" && <AnnouncementsTab />}
+              {active.id === "updates" && <UpdatesTab />}
+              {active.id === "content" && <ContentTab />}
+              {active.id === "translations" && <TranslationsTab />}
+              {active.id === "allergens" && <DishDatabase editable />}
+              {active.id === "photos" && <PhotosTab />}
+              {active.id === "feedback" && <FeedbackTab />}
+              {active.id === "admins" && <AdminsTab />}
+              {active.id === "logs" && <ActivityTab />}
+            </div>
+          )}
         </div>
       </div>
-
-      {active?.id === "updates" && <UpdatesTab key="updates" />}
-      {active?.id === "content" && <ContentTab key="content" />}
-      {active?.id === "translations" && <TranslationsTab key="translations" />}
-      {active?.id === "photos" && <PhotosTab key="photos" />}
-      {active?.id === "feedback" && <FeedbackTab key="feedback" />}
-      {active?.id === "admins" && <AdminsTab key="admins" />}
-      {active?.id === "logs" && <ActivityTab key="logs" />}
-    </div>
+    </section>
   );
 }

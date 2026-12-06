@@ -13,6 +13,18 @@ const nextConfig: NextConfig = {
     ],
   },
 
+  async redirects() {
+    return [
+      { source: "/old-design/order", destination: "/order", permanent: true },
+      {
+        source: "/old-design/history",
+        destination: "/history",
+        permanent: true,
+      },
+      { source: "/old-design/:path*", destination: "/", permanent: true },
+    ];
+  },
+
   async rewrites() {
     return [
       {
@@ -26,7 +38,10 @@ const nextConfig: NextConfig = {
       {
         source: "/manifest.webmanifest",
         headers: [
-          { key: "Cache-Control", value: "no-cache, max-age=0, must-revalidate" },
+          {
+            key: "Cache-Control",
+            value: "no-cache, max-age=0, must-revalidate",
+          },
         ],
       },
       {

@@ -115,8 +115,7 @@
     "helpAdminEmail": "it.pagalba@vpm.lt",
     "helpClose": "Supratau",
     "winter": {
-      "credentials": "Įvesk savo valgyklos paskyros prisijungimo vardą ir slaptažodį.",
-      "legacy": "Ankstesnė sąsaja"
+      "credentials": "Įvesk savo valgyklos paskyros prisijungimo vardą ir slaptažodį."
     }
   },
   "menu": {
@@ -332,13 +331,13 @@
     "saveError": "Išsaugojimo klaida",
     "atLeastOneLanguageRequired": "Užpildykite tekstą bent viena kalba.",
     "auth": {
-      "title": "Administravimo prisijungimas",
+      "title": "Administravimas",
       "hint": "Esate prisijungęs kaip {username}. Įveskite administratoriaus slaptažodį.",
       "password": "Administratoriaus slaptažodis",
       "submit": "Prisijungti",
       "submitting": "Tikrinama…",
       "error": "Neteisingas slaptažodis",
-      "signOut": "Atsijungti nuo administravimo",
+      "signOut": "Išeiti iš valdymo",
       "throttled": "Per daug bandymų. Bandykite po {minutes} min."
     },
     "adminsTitle": "Admin · Administratoriai",
@@ -401,7 +400,29 @@
       "yellow": "Geltona",
       "red": "Raudona"
     },
-    "updateFormatHint": "Pirmoji eilutė bus antraštė, kitos netuščios eilutės taps pakeitimų sąrašo punktais."
+    "updateFormatHint": "Pirmoji eilutė bus antraštė, kitos netuščios eilutės taps pakeitimų sąrašo punktais.",
+    "workspace": {
+      "title": "Valgyklos valdymas",
+      "account": "Prisijungta kaip {username}",
+      "back": "Į valgyklą",
+      "sections": "Valdymo skyrius",
+      "choose": "Pasirinkti skyrių",
+      "forbiddenTitle": "Prieiga negalima",
+      "forbidden": "Šiam skyriui reikalinga atskira teisė.",
+      "noPermissions": "Ši paskyra kol kas neturi prieinamų skyrių.",
+      "signOutError": "Nepavyko atsijungti nuo administravimo. Bandyk dar kartą.",
+      "descriptions": {
+        "logs": "Užsakymai ir administratorių veiksmai.",
+        "updates": "Įrašai atnaujinimų sąraše ir pranešimų siuntimas.",
+        "announcements": "Pranešimai naudotojams pagrindiniame puslapyje.",
+        "content": "Projekto ir ECO CHOICE skyrių tekstai.",
+        "translations": "Patiekalų pavadinimai trimis kalbomis.",
+        "allergens": "Katalogo ir vertimų patiekalų sudėtis bei alergenai.",
+        "photos": "Patiekalų nuotraukos meniu.",
+        "feedback": "Naudotojų pranešimai apie problemas ir pasiūlymai.",
+        "admins": "Paskyros, slaptažodžiai ir prieigos teisės."
+      }
+    }
   },
   "design": {
     "navigation": "Navigacija",
@@ -560,11 +581,6 @@
     "noDeclaredAllergens": "Pateiktoje informacijoje alergenai nepažymėti.",
     "allergenLoadError": "Nepavyko įkelti sudėties ir alergenų informacijos.",
     "allergenSource": "VMVT alergenų sąrašas"
-  },
-  "interface": {
-    "title": "Sąsaja",
-    "new": "Nauja",
-    "old": "Ankstesnė"
   },
   "dishDatabase": {
     "title": "Patiekalų duomenų bazė",

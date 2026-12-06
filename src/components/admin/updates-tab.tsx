@@ -190,7 +190,7 @@ export function UpdatesTab() {
             ))}
           </div>
         </fieldset>
-        <div className="flex flex-wrap gap-3">
+        <div className="design-update-meta flex flex-wrap gap-3">
           <input
             type="text"
             placeholder={t("admin.versionPlaceholder")}
