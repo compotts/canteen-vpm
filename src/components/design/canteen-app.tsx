@@ -59,6 +59,7 @@ import {
   portionGrams,
   savedOrderCart,
   mergeOrderHistory,
+  sameOrderQuantities,
 } from "@/lib/order-summary";
 import { normalizeDishName } from "@/lib/text";
 import type { ArchivedMenu } from "@/lib/menu-archive";
@@ -151,6 +152,7 @@ export function CanteenApp() {
 
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [carts, setCarts] = useState<Record<string, Cart>>({});
+  const [confirmedCarts, setConfirmedCarts] = useState<Record<string, Cart>>({});
   const [savedOrders, setSavedOrders] = useState<OrderRecord[]>([]);
   const [modal, setModal] = useState<Modal>(null);
   const [detail, setDetail] = useState<DesignDish | null>(null);
@@ -379,6 +381,22 @@ export function CanteenApp() {
   const cart =
     carts[date] ??
     savedOrderCart(savedOrders.find((order) => order.menuDate === date));
+  const sourceCart =
+    availableArchive?.date === date && hasSourceOrder
+      ? Object.fromEntries(
+          availableArchive.sections.flatMap((section) =>
+            section.items.map((item) => [
+              `menu-${date}-${item.id}`,
+              Number(item.initialQuantity.replace(",", ".")) || 0,
+            ])
+          )
+        )
+      : null;
+  const confirmedCart =
+    confirmedCarts[date] ??
+    sourceCart ??
+    savedOrderCart(savedOrders.find((order) => order.menuDate === date));
+  const orderChanged = !sameOrderQuantities(cart, confirmedCart);
   const money = (cents: number) =>
     new Intl.NumberFormat(locale, {
       style: "currency",
@@ -461,11 +479,13 @@ export function CanteenApp() {
     if (
       submittingRef.current ||
       !orderable ||
+      !orderChanged ||
       !isMenuDateOpen(date, availableArchive?.date ?? null)
     )
       return;
     submittingRef.current = true;
     setSubmitting(true);
+    const submittedCart = { ...cart };
     setNotice(null);
     try {
       const result = await submitOrder(
@@ -477,6 +497,7 @@ export function CanteenApp() {
           ]),
         ),
       );
+      setConfirmedCarts((previous) => ({ ...previous, [date]: submittedCart }));
       if (result.historySaved) {
         historyVersion.current += 1;
         historyChanges.current.add(date);
@@ -627,7 +648,7 @@ export function CanteenApp() {
       <button
         type="button"
         className="design-button design-button-rust"
-        disabled={full && !orderable}
+        disabled={full && (!orderable || !orderChanged)}
         onClick={full ? saveOrder : () => navigate("orders")}
       >
         <ShoppingBasket size={18} />

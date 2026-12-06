@@ -22,7 +22,7 @@ export function portionGrams(value: string | undefined): number | null {
 
 export function buildSubmittedOrder(
   menu: Menu,
-  quantities: Record<string, string>,
+  quantities: Record<string, string>
 ) {
   const items: OrderItem[] = menu.sections.flatMap((section) =>
     section.items.flatMap((item) => {
@@ -38,7 +38,7 @@ export function buildSubmittedOrder(
           totalPrice: Math.round(item.price * quantity * 100) / 100,
         },
       ];
-    }),
+    })
   );
   return {
     menuDate: menu.date,
@@ -50,22 +50,38 @@ export function buildSubmittedOrder(
 }
 
 export function savedOrderCart(
-  order: OrderRecord | undefined,
+  order: OrderRecord | undefined
 ): Record<string, number> {
   return Object.fromEntries(
     (order?.items ?? [])
       .filter((item) => Number.isFinite(item.quantity) && item.quantity > 0)
-      .map((item) => [`menu-${order?.menuDate}-${item.id}`, item.quantity]),
+      .map((item) => [`menu-${order?.menuDate}-${item.id}`, item.quantity])
   );
 }
 
 export function mergeOrderHistory(
   loaded: OrderRecord[],
   current: OrderRecord[],
-  changed: ReadonlySet<string>,
+  changed: ReadonlySet<string>
 ): OrderRecord[] {
   return [
     ...current.filter((order) => changed.has(order.menuDate)),
     ...loaded.filter((order) => !changed.has(order.menuDate)),
   ].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+
+export function sameOrderQuantities(
+  current: Record<string, number>,
+  saved: Record<string, number>
+): boolean {
+  const positive = (cart: Record<string, number>) =>
+    Object.entries(cart).filter(
+      ([, quantity]) => Number.isFinite(quantity) && quantity > 0
+    );
+  const left = positive(current);
+  const right = positive(saved);
+  return (
+    left.length === right.length &&
+    left.every(([id, quantity]) => saved[id] === quantity)
+  );
 }
