@@ -25,7 +25,13 @@ function updateTime(update: AppUpdate): number {
   return Date.parse(update.updatedAt) || Date.parse(update.createdAt) || 0;
 }
 
-export function DesignNews({ onReport }: { onReport: () => void }) {
+export function DesignNews({
+  onReport,
+  onReady,
+}: {
+  onReport: () => void;
+  onReady?: () => void;
+}) {
   const t = useTranslations("design");
   const locale = useLocale();
   const [open, setOpen] = useState(false);
@@ -50,7 +56,7 @@ export function DesignNews({ onReport }: { onReport: () => void }) {
     controller.current?.abort();
     const request = new AbortController();
     controller.current = request;
-    loadUpdates(request.signal)
+    loadUpdates(AbortSignal.any([request.signal, AbortSignal.timeout(10000)]))
       .then((entries) => {
         if (request.signal.aborted) return;
         setUpdates(entries);
@@ -62,9 +68,12 @@ export function DesignNews({ onReport }: { onReport: () => void }) {
         if (!request.signal.aborted) setError(true);
       })
       .finally(() => {
-        if (!request.signal.aborted) setLoading(false);
+        if (!request.signal.aborted) {
+          setLoading(false);
+          onReady?.();
+        }
       });
-  }, [markSeen]);
+  }, [markSeen, onReady]);
 
   const refresh = useCallback(() => {
     setLoading(true);
@@ -138,7 +147,7 @@ export function DesignNews({ onReport }: { onReport: () => void }) {
           <ol className="design-news-list">
             {updates.map((update) => {
               const content = updateContent(
-                pickTextByLang(update.text, locale),
+                pickTextByLang(update.text, locale)
               );
               return (
                 <li key={update.id}>

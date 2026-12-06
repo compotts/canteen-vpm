@@ -185,3 +185,33 @@ export const dishInformationSchema = z
       ),
     { message: "notes must belong to selected allergens" }
   );
+
+const announcementTextSchema = z.object({
+  lt: z.string().trim().max(4000),
+  ru: z.string().trim().max(4000),
+  en: z.string().trim().max(4000),
+});
+
+export const announcementSchema = z
+  .object({
+    id: z.uuid().optional(),
+    revision: z.uuid().optional(),
+    title: z.object({
+      lt: z.string().trim().max(160),
+      ru: z.string().trim().max(160),
+      en: z.string().trim().max(160),
+    }),
+    text: announcementTextSchema,
+    active: z.boolean(),
+  })
+  .refine(
+    (value) => Object.values(value.text).some((text) => text.length > 0),
+    {
+      message: "announcement text is required",
+    }
+  )
+  .refine((value) => !value.id || Boolean(value.revision), {
+    message: "announcement revision is required",
+  });
+
+export const announcementDismissSchema = z.object({ revision: z.uuid() });

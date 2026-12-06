@@ -265,7 +265,10 @@
         "admin_logout": "Admin sign out",
         "content_update": "Site content updated",
         "notification_broadcast": "Notification broadcast",
-        "dish_information_update": "Update ingredients and allergens"
+        "dish_information_update": "Update ingredients and allergens",
+        "announcement_create": "Create announcement",
+        "announcement_update": "Update announcement",
+        "announcement_delete": "Delete announcement"
       }
     },
     "title": "Admin · Updates",
@@ -607,5 +610,44 @@
     "page": "Page {page} of {total}",
     "disclaimer": "Information is supplied by the canteen. Missing information does not mean allergens are absent.",
     "scrollHint": "Scroll the table sideways to see all columns."
+  },
+  "startup": {
+    "loading": "Loading your canteen",
+    "ready": "Ready",
+    "progress": "Loading data",
+    "slow": "Some data is still loading. You can continue and wait for it on the page.",
+    "continue": "Continue"
+  },
+  "announcements": {
+    "title": "Announcement",
+    "dismiss": "Dismiss announcement",
+    "loadError": "Could not load announcements.",
+    "dismissError": "Could not remember the dismissal. Please try again.",
+    "retry": "Try again",
+    "admin": {
+      "tab": "Announcements",
+      "title": "Admin · Announcements",
+      "intro": "Messages for all users above the home page. Dismissals are saved to each account, including across devices.",
+      "heading": "Title",
+      "text": "Text",
+      "language": "Announcement language",
+      "published": "Show on the home page",
+      "revisionHint": "Saving creates a new announcement version. If enabled, it will also appear again for users who dismissed the previous version. Without this option it stays a draft.",
+      "save": "Save announcement",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "refresh": "Refresh list",
+      "loading": "Loading announcements…",
+      "empty": "No announcements yet",
+      "live": "Visible on the home page",
+      "draft": "Hidden",
+      "untitled": "Untitled",
+      "edit": "Edit announcement",
+      "delete": "Delete announcement",
+      "deleteConfirm": "Delete this announcement?",
+      "loadError": "Could not load announcements.",
+      "saveError": "Could not save changes. Please try again.",
+      "conflict": "Another administrator has changed this announcement. Refresh the list and open it again."
+    }
   }
 }

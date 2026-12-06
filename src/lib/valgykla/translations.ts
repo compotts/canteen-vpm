@@ -22,7 +22,7 @@ function addToMap(
 }
 
 async function loadEntries(path: string): Promise<(Dish | Translation)[]> {
-  const response = await fetch(path);
+  const response = await fetch(path, { signal: AbortSignal.timeout(10000) });
   if (!response.ok) throw new Error(`HTTP ${response.status}: ${path}`);
 
   const entries: unknown = await response.json();

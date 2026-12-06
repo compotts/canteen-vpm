@@ -265,7 +265,10 @@
         "admin_logout": "Atsijungimas nuo administravimo",
         "content_update": "Svetainės teksto keitimas",
         "notification_broadcast": "Pranešimų siuntimas visiems",
-        "dish_information_update": "Sudėties ir alergenų keitimas"
+        "dish_information_update": "Sudėties ir alergenų keitimas",
+        "announcement_create": "Pranešimo kūrimas",
+        "announcement_update": "Pranešimo keitimas",
+        "announcement_delete": "Pranešimo šalinimas"
       }
     },
     "title": "Admin · Atnaujinimai",
@@ -607,5 +610,44 @@
     "page": "Puslapis {page} iš {total}",
     "disclaimer": "Informaciją pateikia valgykla. Duomenų nebuvimas nereiškia, kad alergenų nėra.",
     "scrollHint": "Slink lentelę į šoną, kad pamatytum visus stulpelius."
+  },
+  "startup": {
+    "loading": "Įkeliama valgykla",
+    "ready": "Paruošta",
+    "progress": "Duomenų įkėlimas",
+    "slow": "Dalis duomenų dar įkeliama. Gali tęsti ir palaukti jų puslapyje.",
+    "continue": "Tęsti"
+  },
+  "announcements": {
+    "title": "Pranešimas",
+    "dismiss": "Uždaryti pranešimą",
+    "loadError": "Nepavyko įkelti pranešimų.",
+    "dismissError": "Nepavyko įsiminti pranešimo uždarymo. Bandyk dar kartą.",
+    "retry": "Bandyti dar kartą",
+    "admin": {
+      "tab": "Pranešimai",
+      "title": "Administravimas · Pranešimai",
+      "intro": "Pranešimai visiems naudotojams virš pagrindinio puslapio. Uždarymas įsimenamas naudotojo paskyroje, taip pat kituose įrenginiuose.",
+      "heading": "Antraštė",
+      "text": "Tekstas",
+      "language": "Pranešimo kalba",
+      "published": "Rodyti pagrindiniame puslapyje",
+      "revisionHint": "Išsaugojus sukuriama nauja pranešimo versija. Jei pranešimas įjungtas, jį vėl matys ir uždarę ankstesnę versiją. Be žymos pranešimas lieka juodraščiu.",
+      "save": "Išsaugoti pranešimą",
+      "saving": "Saugoma…",
+      "cancel": "Atšaukti",
+      "refresh": "Atnaujinti sąrašą",
+      "loading": "Įkeliami pranešimai…",
+      "empty": "Pranešimų dar nėra",
+      "live": "Rodomas pagrindiniame puslapyje",
+      "draft": "Paslėptas",
+      "untitled": "Be antraštės",
+      "edit": "Redaguoti pranešimą",
+      "delete": "Pašalinti pranešimą",
+      "deleteConfirm": "Pašalinti šį pranešimą?",
+      "loadError": "Nepavyko įkelti pranešimų.",
+      "saveError": "Nepavyko išsaugoti pakeitimų. Bandyk dar kartą.",
+      "conflict": "Kitas administratorius jau pakeitė pranešimą. Atnaujink sąrašą ir atidaryk jį iš naujo."
+    }
   }
 }

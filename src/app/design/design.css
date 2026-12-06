@@ -2723,3 +2723,201 @@
   min-height: 26px;
   height: auto;
 }
+
+.design-application-content {
+  opacity: 0;
+}
+.design-application-content.is-ready {
+  opacity: 1;
+  animation: design-application-reveal 0.3s ease both;
+}
+.design-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(24px + env(safe-area-inset-top, 0px)) 24px
+    calc(24px + env(safe-area-inset-bottom, 0px));
+  background: var(--dp-bg);
+  color: var(--dp-ink);
+}
+.design-boot-brand {
+  position: absolute;
+  top: calc(32px + env(safe-area-inset-top, 0px));
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.design-boot-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  width: 100%;
+  max-width: 290px;
+  text-align: center;
+}
+.design-boot-icon {
+  display: grid;
+  place-items: center;
+  width: 106px;
+  height: 106px;
+  border: 1px solid var(--dp-line);
+  border-radius: 32px;
+  background: var(--dp-card);
+  color: var(--dp-rust);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+.design-boot-icon svg {
+  animation: design-boot-icon-enter 0.35s ease both;
+}
+.design-boot-center > p {
+  color: var(--dp-muted);
+  font-size: 13px;
+}
+.design-boot-dots {
+  display: flex;
+  gap: 12px;
+}
+.design-boot-dots > span {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dp-muted);
+  opacity: 0.25;
+  transition: background 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+}
+.design-boot-dots > span[data-ready="true"] {
+  background: var(--dp-rust);
+  opacity: 1;
+  transform: scale(1.15);
+}
+:is(.dark, .sand-dark, .sage-dark, .blue-dark)
+  .design-boot-dots
+  > span[data-ready="true"] {
+  background: #f3efe6;
+}
+.design-boot.is-ready .design-boot-icon {
+  color: #7d9457;
+  border-color: #7d945760;
+}
+.design-boot-fallback {
+  font-size: 12px;
+  color: var(--dp-muted);
+  line-height: 1.7;
+}
+.design-boot-fallback button {
+  margin-top: 15px;
+  padding: 9px 18px;
+  border: 1px solid var(--dp-line);
+  border-radius: 30px;
+  color: var(--dp-ink);
+}
+.design-announcement-container {
+  max-width: 1368px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.design-announcements {
+  display: grid;
+  gap: 12px;
+  padding-top: 22px;
+}
+.design-announcement {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 17px 18px;
+  border: 1px solid var(--dp-line);
+  border-left: 3px solid var(--dp-rust);
+  border-radius: 14px;
+  background: var(--dp-card);
+}
+.design-announcement > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--dp-rust);
+}
+.design-announcement > div {
+  flex: 1;
+  min-width: 0;
+}
+.design-announcement h2 {
+  font-family: var(--font-design-sans), Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.design-announcement p {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.design-announcement .design-icon-button {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  margin: -5px -5px 0 0;
+}
+.design-announcement-error {
+  color: var(--dp-muted);
+  font-size: 12px;
+}
+.design-announcement-error button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.design-announcement-spinner {
+  animation: design-announcement-spin 1s linear infinite;
+}
+@keyframes design-boot-icon-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes design-application-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes design-announcement-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 600px) {
+  .design-announcement-container {
+    padding: 0 16px;
+  }
+  .design-announcement {
+    padding: 14px;
+    gap: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .design-application-content.is-ready,
+  .design-boot-icon svg,
+  .design-announcement-spinner {
+    animation: none;
+  }
+  .design-boot-dots > span,
+  .design-boot-icon {
+    transition: none;
+  }
+}
