@@ -2106,10 +2106,7 @@
   justify-content: center;
 }
 .design-install-app {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
+  display: block;
   padding: 16px 0;
   border-top: 1px solid var(--dp-line);
   border-bottom: 1px solid var(--dp-line);
@@ -2130,7 +2127,9 @@
   line-height: 1.5;
 }
 .design-install-app-button {
-  flex-shrink: 0;
+  width: 100%;
+  margin-top: 14px;
+  justify-content: center;
   white-space: nowrap;
 }
 .design-install-app-done {
