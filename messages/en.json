@@ -116,7 +116,9 @@
     "helpClose": "Got it",
     "winter": {
       "credentials": "Sign in with the username and password for your canteen account."
-    }
+    },
+    "policyAccept": "I have read and agree to the",
+    "policyLink": "privacy policy and terms of use"
   },
   "menu": {
     "dailyMenu": "Daily menu",
@@ -379,7 +381,10 @@
     "content": {
       "title": "Admin · Site content",
       "hint": "Content shown in the home page dialogs. All three languages are saved together. Empty text clears the section.",
-      "saved": "Content saved."
+      "saved": "Content saved.",
+      "privacyTitle": "Privacy and terms",
+      "lastEdited": "Last edited: {date}",
+      "notEdited": "Not edited yet"
     },
     "broadcast": {
       "title": "Notify everyone",
@@ -590,7 +595,8 @@
     "installAppButton": "Add",
     "installAppDone": "App added",
     "installAppTitle": "How to add the app",
-    "installAppText": "If the browser did not show a system prompt, open its menu and choose “Install app” or “Add to home screen”."
+    "installAppText": "If the browser did not show a system prompt, open its menu and choose “Install app” or “Add to home screen”.",
+    "privacyLink": "Privacy and terms"
   },
   "dishDatabase": {
     "title": "Dish database",
@@ -675,5 +681,9 @@
       "saveError": "Could not save changes. Please try again.",
       "conflict": "Another administrator has changed this announcement. Refresh the list and open it again."
     }
+  },
+  "privacy": {
+    "publishedDefault": "the publication date",
+    "lastEdited": "Last edited: {date}"
   }
 }

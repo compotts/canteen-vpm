@@ -38,6 +38,7 @@ export function LoginForm() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
+  const [policyAccepted, setPolicyAccepted] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -54,7 +55,7 @@ export function LoginForm() {
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (submitting.current || !username.trim() || !password) return;
+    if (submitting.current || !username.trim() || !password || !policyAccepted) return;
     submitting.current = true;
     setLoading(true);
     setError(null);
@@ -207,10 +208,25 @@ export function LoginForm() {
               />
               <span>{t("login.rememberMe")}</span>
             </label>
+            <label className="login-policy">
+              <input
+                type="checkbox"
+                checked={policyAccepted}
+                onChange={(event) => setPolicyAccepted(event.target.checked)}
+                disabled={loading}
+                required
+              />
+              <span>
+                {t("login.policyAccept")} {" "}
+                <Link href="/privacy" target="_blank" rel="noreferrer">
+                  {t("login.policyLink")}
+                </Link>
+              </span>
+            </label>
             <button
               type="submit"
               className="login-submit"
-              disabled={loading || !username.trim() || !password}
+              disabled={loading || !username.trim() || !password || !policyAccepted}
             >
               {loading ? (
                 <LoaderCircle

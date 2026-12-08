@@ -116,7 +116,9 @@
     "helpClose": "Supratau",
     "winter": {
       "credentials": "Įvesk savo valgyklos paskyros prisijungimo vardą ir slaptažodį."
-    }
+    },
+    "policyAccept": "Perskaičiau ir sutinku su",
+    "policyLink": "privatumo politika ir naudojimo sąlygomis"
   },
   "menu": {
     "dailyMenu": "Dienos meniu",
@@ -379,7 +381,10 @@
     "content": {
       "title": "Administravimas · Svetainės tekstai",
       "hint": "Tekstai pradžios puslapio languose. Visos trys kalbos išsaugomos kartu. Tuščias tekstas išvalo skyriaus turinį.",
-      "saved": "Tekstas išsaugotas."
+      "saved": "Tekstas išsaugotas.",
+      "privacyTitle": "Privatumas ir sąlygos",
+      "lastEdited": "Paskutinis pakeitimas: {date}",
+      "notEdited": "Dar neredaguota"
     },
     "broadcast": {
       "title": "Pranešimas visiems",
@@ -590,7 +595,8 @@
     "installAppButton": "Pridėti",
     "installAppDone": "Programėlė pridėta",
     "installAppTitle": "Kaip pridėti programėlę",
-    "installAppText": "Jei naršyklė neparodė sistemos lango, atidaryk jos meniu ir pasirink „Įdiegti programėlę“ arba „Pridėti prie pradžios ekrano“."
+    "installAppText": "Jei naršyklė neparodė sistemos lango, atidaryk jos meniu ir pasirink „Įdiegti programėlę“ arba „Pridėti prie pradžios ekrano“.",
+    "privacyLink": "Privatumas ir sąlygos"
   },
   "dishDatabase": {
     "title": "Patiekalų duomenų bazė",
@@ -675,5 +681,9 @@
       "saveError": "Nepavyko išsaugoti pakeitimų. Bandyk dar kartą.",
       "conflict": "Kitas administratorius jau pakeitė pranešimą. Atnaujink sąrašą ir atidaryk jį iš naujo."
     }
+  },
+  "privacy": {
+    "publishedDefault": "paskelbimo data",
+    "lastEdited": "Paskutinis pakeitimas: {date}"
   }
 }

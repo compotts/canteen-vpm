@@ -10,14 +10,24 @@ import type { UpdateText } from "@/types/api";
 import { ErrorBanner } from "./error-banner";
 
 const emptyText = (): UpdateText => ({ lt: "", ru: "", en: "" });
+const emptyTexts = (): Record<SiteContentKey, UpdateText> =>
+  Object.fromEntries(SITE_CONTENT_KEYS.map((key) => [key, emptyText()])) as Record<
+    SiteContentKey,
+    UpdateText
+  >;
 
 export function ContentTab() {
   const t = useTranslations();
   const [section, setSection] = useState<SiteContentKey>("about");
-  const [texts, setTexts] = useState<Record<SiteContentKey, UpdateText>>({
-    about: emptyText(),
-    eco: emptyText(),
-  });
+  const [texts, setTexts] = useState<Record<SiteContentKey, UpdateText>>(
+    emptyTexts()
+  );
+  const [updatedAt, setUpdatedAt] = useState<Record<SiteContentKey, string | null>>(
+    Object.fromEntries(SITE_CONTENT_KEYS.map((key) => [key, null])) as Record<
+      SiteContentKey,
+      string | null
+    >
+  );
   const [loading, setLoading] = useState(true);
   const [ready, setReady] = useState(false);
   const [retry, setRetry] = useState(0);
@@ -31,10 +41,22 @@ export function ContentTab() {
       .then((entries) => {
         if (controller.signal.aborted) return;
         setReady(true);
-        setTexts({
-          about: entries.find((entry) => entry.key === "about")?.text ?? emptyText(),
-          eco: entries.find((entry) => entry.key === "eco")?.text ?? emptyText(),
-        });
+        setTexts(
+          Object.fromEntries(
+            SITE_CONTENT_KEYS.map((key) => [
+              key,
+              entries.find((entry) => entry.key === key)?.text ?? emptyText(),
+            ])
+          ) as Record<SiteContentKey, UpdateText>
+        );
+        setUpdatedAt(
+          Object.fromEntries(
+            SITE_CONTENT_KEYS.map((key) => [
+              key,
+              entries.find((entry) => entry.key === key)?.updatedAt ?? null,
+            ])
+          ) as Record<SiteContentKey, string | null>
+        );
       })
       .catch(() => {
         if (!controller.signal.aborted) setError(t("admin.loadError"));
@@ -54,6 +76,7 @@ export function ContentTab() {
     try {
       const entry = await saveSiteContent(section, texts[section]);
       setTexts((previous) => ({ ...previous, [entry.key]: entry.text }));
+      setUpdatedAt((previous) => ({ ...previous, [entry.key]: entry.updatedAt }));
       setSaved(true);
     } catch {
       setError(t("admin.saveError"));
@@ -93,7 +116,13 @@ export function ContentTab() {
               }}
               className={`min-h-11 rounded-full px-4 text-sm font-medium ${section === key ? "bg-[var(--accent)] text-[var(--btn-primary-color)]" : "bg-[var(--border-subtle)] text-[var(--text-muted)]"}`}
             >
-              {t(key === "about" ? "design.about" : "design.ecoTitle")}
+              {t(
+                key === "about"
+                  ? "design.about"
+                  : key === "eco"
+                  ? "design.ecoTitle"
+                  : "admin.content.privacyTitle"
+              )}
             </button>
           ))}
         </div>
@@ -124,6 +153,16 @@ export function ContentTab() {
             />
           </div>
         ))}
+        <p className="m-0 text-xs text-[var(--text-muted)]">
+          {updatedAt[section]
+            ? t("admin.content.lastEdited", {
+                date: new Intl.DateTimeFormat(undefined, {
+                  dateStyle: "medium",
+                  timeStyle: "short",
+                }).format(new Date(updatedAt[section] as string)),
+              })
+            : t("admin.content.notEdited")}
+        </p>
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="submit"

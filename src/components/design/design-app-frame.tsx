@@ -94,6 +94,9 @@ export function DesignAppFrame({ children }: { children: React.ReactNode }) {
       >
         {children}
       </main>
+      <footer className="design-footer">
+        <Link href="/privacy">{t("privacyLink")}</Link>
+      </footer>
       {isAuth && (
         <div className="design-mobile-bottom design-workspace-bottom">
           <nav aria-label={t("navigation")}>

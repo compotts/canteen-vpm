@@ -236,6 +236,29 @@
   accent-color: var(--dp-blue);
   cursor: pointer;
 }
+.login-policy {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: -8px 0 20px;
+  color: var(--dp-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.login-policy input {
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  margin-top: 1px;
+  accent-color: var(--dp-blue);
+  cursor: pointer;
+}
+.login-policy a {
+  color: var(--dp-blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .login-submit {
   display: flex;
   align-items: center;
