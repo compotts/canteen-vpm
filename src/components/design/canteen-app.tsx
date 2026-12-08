@@ -15,7 +15,11 @@ import { useFavorites } from "@/components/favorites-provider";
 import { favoriteKey } from "@/lib/favorites";
 import { ApiError, apiFetch } from "@/lib/api/client";
 import { submitOrder } from "@/lib/valgykla/client";
-import { loadOrderHistory } from "@/lib/api/history";
+import {
+  loadOrderHistory,
+  removeOrderByMenuDate,
+  updateOrderItemQuantity,
+} from "@/lib/api/history";
 import type { Menu } from "@/lib/valgykla/types";
 import { loadUserProfile } from "@/lib/api/profile";
 import type { UserProfile } from "@/types/api";
@@ -42,6 +46,7 @@ import {
   ShoppingBasket,
   Soup,
   Sprout,
+  Trash2,
   Utensils,
   X,
 } from "lucide-react";
@@ -153,6 +158,7 @@ export function CanteenApp() {
   const historyChanges = useRef(new Set<string>());
   const [historyReady, setHistoryReady] = useState(false);
   const [historyError, setHistoryError] = useState(false);
+  const [historyMutation, setHistoryMutation] = useState<string | null>(null);
   const [clock, setClock] = useState(() => new Date());
   const [weekOffset, setWeekOffset] = useState(0);
   const [date, setDate] = useState(() => suggestedMenuDate(new Date()));
@@ -615,6 +621,53 @@ export function CanteenApp() {
     } finally {
       submittingRef.current = false;
       setSubmitting(false);
+    }
+  };
+
+  const changeHistoryItem = async (
+    menuDate: string,
+    itemId: OrderRecord["items"][number]["id"],
+    nextQuantity: number,
+  ) => {
+    const mutationKey = `${menuDate}:${itemId}`;
+    if (historyMutation) return;
+    setHistoryMutation(mutationKey);
+    try {
+      const updated = await updateOrderItemQuantity(
+        menuDate,
+        itemId,
+        nextQuantity,
+      );
+      historyVersion.current += 1;
+      historyChanges.current.add(menuDate);
+      setSavedOrders((previous) =>
+        updated
+          ? previous.map((order) =>
+              order.menuDate === menuDate ? updated : order,
+            )
+          : previous.filter((order) => order.menuDate !== menuDate),
+      );
+    } catch {
+      setHistoryError(true);
+    } finally {
+      setHistoryMutation(null);
+    }
+  };
+
+  const removeHistoryOrder = async (menuDate: string) => {
+    if (historyMutation) return;
+    setHistoryMutation(menuDate);
+    try {
+      await removeOrderByMenuDate(menuDate);
+      historyVersion.current += 1;
+      historyChanges.current.add(menuDate);
+      setSavedOrders((previous) =>
+        previous.filter((order) => order.menuDate !== menuDate),
+      );
+    } catch {
+      setHistoryError(true);
+    } finally {
+      setHistoryMutation(null);
     }
   };
 
@@ -1414,34 +1467,82 @@ export function CanteenApp() {
                 </div>
               ) : savedOrders.length ? (
                 savedOrders.map((order) => {
-                  const sum = order.items.reduce(
-                    (value, item) => value + Math.round(item.totalPrice * 100),
-                    0
-                  );
-                  return (
-                    <article key={order.id} className="design-history-card">
-                      <span className="design-eyebrow">{t("orderLabel")}</span>
-                      <h2>
-                        {formatDate(order.menuDate, {
-                          weekday: "long",
-                          day: "numeric",
-                          month: "long",
-                        })}
-                      </h2>
-                      <ul>
-                        {order.items.map((item) => (
-                          <li key={item.id}>
-                            <span>{item.name}</span>
-                            <strong>× {item.quantity}</strong>
-                          </li>
-                        ))}
-                      </ul>
-                      <div className="design-cart-total">
-                        <span>{t("total")}</span>
-                        <strong>{money(sum)}</strong>
-                      </div>
-                    </article>
-                  );
+                    const sum = order.items.reduce(
+                      (value, item) => value + Math.round(item.totalPrice * 100),
+                      0
+                    );
+                    const orderBusy = historyMutation === order.menuDate;
+                    return (
+                      <article key={order.id} className="design-history-card">
+                        <div className="design-history-heading">
+                          <div>
+                            <span className="design-eyebrow">
+                              {t("orderLabel")}
+                            </span>
+                            <h2>
+                              {formatDate(order.menuDate, {
+                                weekday: "long",
+                                day: "numeric",
+                                month: "long",
+                              })}
+                            </h2>
+                          </div>
+                          <button
+                            type="button"
+                            className="design-history-delete"
+                            aria-label={t("deleteOrder")}
+                            disabled={Boolean(historyMutation)}
+                            onClick={() => void removeHistoryOrder(order.menuDate)}
+                          >
+                            <Trash2 size={17} aria-hidden="true" />
+                          </button>
+                        </div>
+                        <ul>
+                          {order.items.map((item) => {
+                            return (
+                              <li key={item.id}>
+                                <span>{item.name}</span>
+                                <span className="design-history-quantity">
+                                  <button
+                                    type="button"
+                                    aria-label={t("decreaseQty")}
+                                    disabled={Boolean(historyMutation)}
+                                    onClick={() =>
+                                      void changeHistoryItem(
+                                        order.menuDate,
+                                        item.id,
+                                        Number(item.quantity) - 0.5,
+                                      )
+                                    }
+                                  >
+                                    <Minus size={14} aria-hidden="true" />
+                                  </button>
+                                  <strong>{item.quantity}</strong>
+                                  <button
+                                    type="button"
+                                    aria-label={t("increaseQty")}
+                                    disabled={Boolean(historyMutation)}
+                                    onClick={() =>
+                                      void changeHistoryItem(
+                                        order.menuDate,
+                                        item.id,
+                                        Number(item.quantity) + 0.5,
+                                      )
+                                    }
+                                  >
+                                    <Plus size={14} aria-hidden="true" />
+                                  </button>
+                                </span>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                        <div className="design-cart-total">
+                          <span>{t("total")}</span>
+                          <strong>{orderBusy ? "…" : money(sum)}</strong>
+                        </div>
+                      </article>
+                    );
                 })
               ) : (
                 <div className="design-empty">
