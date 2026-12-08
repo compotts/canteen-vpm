@@ -162,7 +162,11 @@
     "error": "Could not enable notifications. Check browser permission and HTTPS.",
     "pushTitle": "Do not forget to order food",
     "pushEvening": "Place your order for {day}.",
-    "pushMorning": "You have not placed an order for {day} yet."
+    "pushMorning": "You have not placed an order for {day} yet.",
+    "close": "Close",
+    "permissionTitle": "Allow notifications",
+    "permissionText": "When your browser asks for notification permission, press “Allow”. The site will then be able to remind you about orders.",
+    "permissionContinue": "Continue"
   },
   "catalog": {
     "title": "Catalog",
@@ -580,7 +584,13 @@
     "unknownIngredients": "Ingredients have not been provided yet.",
     "noDeclaredAllergens": "No allergens are marked in the information provided.",
     "allergenLoadError": "Could not load ingredient and allergen information.",
-    "allergenSource": "VMVT allergen list"
+    "allergenSource": "VMVT allergen list",
+    "installApp": "Add the app",
+    "installAppHint": "Open the site from your desktop or phone home screen.",
+    "installAppButton": "Add",
+    "installAppDone": "App added",
+    "installAppTitle": "How to add the app",
+    "installAppText": "If the browser did not show a system prompt, open its menu and choose “Install app” or “Add to home screen”."
   },
   "dishDatabase": {
     "title": "Dish database",

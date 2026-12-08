@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { apiFetch } from "@/lib/api/client";
+import { Bell, Check, X } from "lucide-react";
 
 function urlBase64ToArrayBuffer(value: string): ArrayBuffer {
   const padding = "=".repeat((4 - (value.length % 4)) % 4);
@@ -26,6 +27,7 @@ export function NotificationSettings() {
   const [enabled, setEnabled] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [permissionHint, setPermissionHint] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -52,7 +54,11 @@ export function NotificationSettings() {
     };
   }, []);
 
-  async function setNotifications(nextEnabled: boolean) {
+  async function setNotifications(nextEnabled: boolean, confirmed = false) {
+    if (nextEnabled && !confirmed) {
+      setPermissionHint(true);
+      return;
+    }
     if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
       setError(true);
       return;
@@ -143,6 +149,36 @@ export function NotificationSettings() {
         <p className="mt-2 mb-0 text-sm text-red-600 dark:text-red-400">
           {t("error")}
         </p>
+      )}
+      {permissionHint && (
+        <div className="design-notification-dialog" role="dialog" aria-modal="true">
+          <div className="design-notification-dialog-card">
+            <button
+              type="button"
+              className="design-notification-dialog-close"
+              aria-label={t("close")}
+              onClick={() => setPermissionHint(false)}
+            >
+              <X size={18} aria-hidden="true" />
+            </button>
+            <span className="design-notification-dialog-icon">
+              <Bell size={24} aria-hidden="true" />
+            </span>
+            <h3>{t("permissionTitle")}</h3>
+            <p>{t("permissionText")}</p>
+            <button
+              type="button"
+              className="design-button design-notification-dialog-action"
+              onClick={() => {
+                setPermissionHint(false);
+                void setNotifications(true, true);
+              }}
+            >
+              <Check size={17} aria-hidden="true" />
+              {t("permissionContinue")}
+            </button>
+          </div>
+        </div>
       )}
     </div>
   );

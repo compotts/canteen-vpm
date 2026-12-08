@@ -162,7 +162,11 @@
     "error": "Nepavyko įjungti pranešimų. Patikrinkite naršyklės leidimą ir HTTPS.",
     "pushTitle": "Nepamirškite užsisakyti maisto",
     "pushEvening": "Užsisakykite maistą {day}.",
-    "pushMorning": "Dar neužsisakėte maisto {day}."
+    "pushMorning": "Dar neužsisakėte maisto {day}.",
+    "close": "Uždaryti",
+    "permissionTitle": "Leisti pranešimus",
+    "permissionText": "Kai naršyklė paprašys leidimo siųsti pranešimus, paspausk „Leisti“. Tada svetainė galės priminti apie užsakymus.",
+    "permissionContinue": "Tęsti"
   },
   "catalog": {
     "title": "Katalogas",
@@ -580,7 +584,13 @@
     "unknownIngredients": "Patiekalo sudėtis dar nenurodyta.",
     "noDeclaredAllergens": "Pateiktoje informacijoje alergenai nepažymėti.",
     "allergenLoadError": "Nepavyko įkelti sudėties ir alergenų informacijos.",
-    "allergenSource": "VMVT alergenų sąrašas"
+    "allergenSource": "VMVT alergenų sąrašas",
+    "installApp": "Pridėti programėlę",
+    "installAppHint": "Atidaryk svetainę iš darbalaukio arba telefono pradžios ekrano.",
+    "installAppButton": "Pridėti",
+    "installAppDone": "Programėlė pridėta",
+    "installAppTitle": "Kaip pridėti programėlę",
+    "installAppText": "Jei naršyklė neparodė sistemos lango, atidaryk jos meniu ir pasirink „Įdiegti programėlę“ arba „Pridėti prie pradžios ekrano“."
   },
   "dishDatabase": {
     "title": "Patiekalų duomenų bazė",

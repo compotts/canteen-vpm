@@ -8,6 +8,7 @@ import { useAuth } from "@/components/auth-provider";
 import { useAdminSession } from "@/components/admin-session-provider";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { NotificationSettings } from "@/components/notification-settings";
+import { PwaInstallSettings } from "@/components/pwa-install-settings";
 import { DesignThemeSwitcher } from "./design-theme-switcher";
 
 export function DesignSettings({ onClose }: { onClose: () => void }) {
@@ -40,6 +41,7 @@ export function DesignSettings({ onClose }: { onClose: () => void }) {
       <LanguageSwitcher variant="panel" />
       <DesignThemeSwitcher />
       <NotificationSettings />
+      <PwaInstallSettings />
       <Link href="/dish-database" className="design-button" onClick={onClose}>
         {t("nav.database")}
       </Link>
