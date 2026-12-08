@@ -15,8 +15,8 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     orientation: "portrait-primary",
-    background_color: "#f5f5f5",
-    theme_color: "#f5f5f5",
+    background_color: "#081C22",
+    theme_color: "#28647A",
     categories: ["food", "education"],
     icons: SIZES.map((size) => ({
       src: `/icons/icon-${size}.webp`,
