@@ -5,6 +5,7 @@ export const VALGYKLA_API_BASE = "/valgykla";
 export const REMEMBER_ME_KEY = "valgyklos_remember_me";
 export const SAVED_USERNAME_KEY = "valgyklos_username";
 export const SAVED_PASSWORD_KEY = "valgyklos_password";
+export const POLICY_ACCEPTED_KEY = "valgyklos_policy_accepted";
 export const THEME_STORAGE_KEY = "valgyklos_theme";
 
 export const CATEGORY_IDS = [

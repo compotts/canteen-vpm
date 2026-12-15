@@ -24,6 +24,7 @@ import { DesignDialog } from "@/components/design/design-dialog";
 import { getColorTheme, getThemeName, isDarkTheme } from "@/lib/themes";
 import {
   REMEMBER_ME_KEY,
+  POLICY_ACCEPTED_KEY,
   SAVED_PASSWORD_KEY,
   SAVED_USERNAME_KEY,
 } from "@/lib/constants";
@@ -50,8 +51,24 @@ export function LoginForm() {
       setUsername(localStorage.getItem(SAVED_USERNAME_KEY) ?? "");
       setPassword(localStorage.getItem(SAVED_PASSWORD_KEY) ?? "");
       setRememberMe(localStorage.getItem(REMEMBER_ME_KEY) === "1");
+      setPolicyAccepted(localStorage.getItem(POLICY_ACCEPTED_KEY) === "1");
     } catch {}
   }, []);
+
+  const handlePolicyChange = (accepted: boolean) => {
+    if (accepted) {
+      setPolicyAccepted(true);
+      try {
+        localStorage.setItem(POLICY_ACCEPTED_KEY, "1");
+      } catch {}
+      return;
+    }
+
+    try {
+      if (localStorage.getItem(POLICY_ACCEPTED_KEY) === "1") return;
+    } catch {}
+    setPolicyAccepted(false);
+  };
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -212,7 +229,7 @@ export function LoginForm() {
               <input
                 type="checkbox"
                 checked={policyAccepted}
-                onChange={(event) => setPolicyAccepted(event.target.checked)}
+                onChange={(event) => handlePolicyChange(event.target.checked)}
                 disabled={loading}
                 required
               />
