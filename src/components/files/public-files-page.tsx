@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FileArchive, LoaderCircle } from "lucide-react";
+import { Download, FileArchive, LoaderCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { loadFiles } from "@/lib/api/files";
-import type { FileDocument } from "@/lib/files";
+import { formatFileSize, type FileDocument } from "@/lib/files";
 import { FilePreview } from "./file-preview";
 
 export function PublicFilesPage() {
@@ -27,23 +27,52 @@ export function PublicFilesPage() {
         <h1 className="m-0 text-2xl font-semibold text-[var(--text)]">{t("publicTitle")}</h1>
         <p className="m-0 mt-2 text-sm text-[var(--text-muted)]">{t("publicSubtitle")}</p>
       </header>
+
       {selected && <FilePreview file={selected} />}
+
       {loading ? (
-        <div className="flex justify-center p-10 text-[var(--text-muted)]"><LoaderCircle className="animate-spin" /></div>
+        <div className="flex justify-center p-10 text-[var(--text-muted)]">
+          <LoaderCircle className="animate-spin" />
+        </div>
       ) : error ? (
-        <p className="surface rounded-[var(--radius-lg)] p-6 text-sm text-[var(--danger)]">{t("loadError")}</p>
+        <p className="surface m-0 rounded-[var(--radius-lg)] p-6 text-sm text-[var(--accent-orange-dark)]">
+          {t("loadError")}
+        </p>
       ) : files.length === 0 ? (
-        <div className="surface rounded-[var(--radius-lg)] p-8 text-center text-sm text-[var(--text-muted)]">{t("emptyPublic")}</div>
+        <div className="surface rounded-[var(--radius-lg)] p-8 text-center text-sm text-[var(--text-muted)]">
+          {t("emptyPublic")}
+        </div>
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3 md:grid-cols-2">
           {files.map((file) => (
-            <button key={file.id} type="button" onClick={() => setSelected(file)} className="surface flex items-center gap-3 rounded-[var(--radius-lg)] p-4 text-left transition hover:-translate-y-0.5">
-              <FileArchive size={24} className="shrink-0 text-[var(--accent)]" />
-              <span className="min-w-0">
-                <strong className="block break-words text-[var(--text)]">{file.originalName}</strong>
-                <small className="mt-1 block text-[var(--text-muted)]">{t("open")}</small>
+            <article
+              key={file.id}
+              className="surface flex min-w-0 items-center gap-3 rounded-[var(--radius-lg)] p-4 transition hover:border-[var(--accent)]/60"
+            >
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--accent)]/15 text-[var(--accent)]">
+                <FileArchive size={22} aria-hidden="true" />
               </span>
-            </button>
+              <button
+                type="button"
+                onClick={() => setSelected(file)}
+                className="min-w-0 flex-1 text-left"
+              >
+                <strong className="block truncate font-semibold text-[var(--text)]" title={file.originalName}>
+                  {file.originalName}
+                </strong>
+                <span className="mt-1 block text-xs text-[var(--text-muted)]">
+                  {formatFileSize(file.size)} · {t("open")}
+                </span>
+              </button>
+              <a
+                href={`/api/files/${file.id}/download`}
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] transition hover:border-[var(--accent)] hover:bg-[var(--hover)] hover:text-[var(--text)]"
+                aria-label={t("download")}
+                title={t("download")}
+              >
+                <Download size={16} />
+              </a>
+            </article>
           ))}
         </div>
       )}
