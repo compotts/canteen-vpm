@@ -3,6 +3,7 @@ export const ADMIN_PERMISSIONS = [
   "translations",
   "dishes",
   "photos",
+  "files",
   "allergens",
   "feedback",
   "logs",

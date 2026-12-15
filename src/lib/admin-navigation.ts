@@ -16,6 +16,7 @@ export const ADMIN_SECTIONS = [
   },
   { id: "allergens", permission: "allergens", label: "admin.tabs.allergens" },
   { id: "photos", permission: "photos", label: "admin.tabs.photos" },
+  { id: "files", permission: "files", label: "admin.tabs.files" },
   { id: "feedback", permission: "feedback", label: "admin.tabs.feedback" },
   { id: "admins", permission: null, label: "admin.tabs.admins" },
 ] as const satisfies readonly {

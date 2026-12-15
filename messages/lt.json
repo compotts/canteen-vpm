@@ -273,7 +273,10 @@
         "dish_information_update": "Sudėties ir alergenų keitimas",
         "announcement_create": "Pranešimo kūrimas",
         "announcement_update": "Pranešimo keitimas",
-        "announcement_delete": "Pranešimo šalinimas"
+        "announcement_delete": "Pranešimo šalinimas",
+        "file_upload": "Failo įkėlimas",
+        "file_visibility_update": "Failo viešumo keitimas",
+        "file_delete": "Failo šalinimas"
       }
     },
     "title": "Admin · Atnaujinimai",
@@ -288,7 +291,8 @@
       "admins": "Administratoriai",
       "logs": "Žurnalas",
       "content": "Svetainės tekstai",
-      "allergens": "Patiekalų duomenų bazė"
+      "allergens": "Patiekalų duomenų bazė",
+      "files": "Failai"
     },
     "feedback": {
       "loading": "Kraunami pranešimai…",
@@ -429,7 +433,8 @@
         "allergens": "Katalogo ir vertimų patiekalų sudėtis bei alergenai.",
         "photos": "Patiekalų nuotraukos meniu.",
         "feedback": "Naudotojų pranešimai apie problemas ir pasiūlymai.",
-        "admins": "Paskyros, slaptažodžiai ir prieigos teisės."
+        "admins": "Paskyros, slaptažodžiai ir prieigos teisės.",
+        "files": "Failų archyvas"
       }
     }
   },
@@ -596,7 +601,8 @@
     "installAppDone": "Programėlė pridėta",
     "installAppTitle": "Kaip pridėti programėlę",
     "installAppText": "Jei naršyklė neparodė sistemos lango, atidaryk jos meniu ir pasirink „Įdiegti programėlę“ arba „Pridėti prie pradžios ekrano“.",
-    "privacyLink": "Privatumas ir sąlygos"
+    "privacyLink": "Privatumas ir sąlygos",
+    "filesLink": "Failai"
   },
   "dishDatabase": {
     "title": "Patiekalų duomenų bazė",
@@ -685,5 +691,27 @@
   "privacy": {
     "publishedDefault": "paskelbimo data",
     "lastEdited": "Paskutinis pakeitimas: {date}"
+  },
+  "files": {
+    "title": "Failų archyvas",
+    "formats": "Palaikomi formatai: {formats}. Didžiausias dydis: {size}.",
+    "upload": "Įkelti failą",
+    "uploadError": "Nepavyko įkelti failo.",
+    "loadError": "Nepavyko įkelti failų sąrašo.",
+    "visibilityError": "Nepavyko pakeisti failo matomumo.",
+    "deleteError": "Nepavyko ištrinti failo.",
+    "deleteConfirm": "Ištrinti failą „{name}“?",
+    "empty": "Įkeltų failų kol kas nėra.",
+    "public": "Viešas failas",
+    "private": "Privatus failas",
+    "open": "Atidaryti",
+    "download": "Atsisiųsti",
+    "external": "Atidaryti naujame skirtuke",
+    "delete": "Ištrinti",
+    "publicTitle": "Failai",
+    "publicSubtitle": "Administratorių paskelbti dokumentai.",
+    "emptyPublic": "Viešų failų kol kas nėra.",
+    "previewError": "Nepavyko atidaryti failo. Naudokite atsisiuntimo mygtuką.",
+    "emptySheet": "Failas tuščias"
   }
 }

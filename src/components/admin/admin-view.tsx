@@ -8,6 +8,7 @@ import {
   ArrowLeft,
   Bell,
   Database,
+  FileArchive,
   Image,
   Languages,
   LogOut,
@@ -33,6 +34,7 @@ import { PhotosTab } from "./photos-tab";
 import { FeedbackTab } from "./feedback-tab";
 import { AdminsTab } from "./admins-tab";
 import { ActivityTab } from "./activity-tab";
+import { FilesTab } from "./files-tab";
 import { ErrorBanner } from "./error-banner";
 
 const ICONS = {
@@ -43,6 +45,7 @@ const ICONS = {
   translations: Languages,
   allergens: Database,
   photos: Image,
+  files: FileArchive,
   feedback: MessageSquare,
   admins: Users,
 };
@@ -199,6 +202,7 @@ export function AdminView({ section }: { section?: AdminSection }) {
               {active.id === "translations" && <TranslationsTab />}
               {active.id === "allergens" && <DishDatabase editable />}
               {active.id === "photos" && <PhotosTab />}
+              {active.id === "files" && <FilesTab />}
               {active.id === "feedback" && <FeedbackTab />}
               {active.id === "admins" && <AdminsTab />}
               {active.id === "logs" && <ActivityTab />}

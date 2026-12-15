@@ -273,7 +273,10 @@
         "dish_information_update": "Update ingredients and allergens",
         "announcement_create": "Create announcement",
         "announcement_update": "Update announcement",
-        "announcement_delete": "Delete announcement"
+        "announcement_delete": "Delete announcement",
+        "file_upload": "File upload",
+        "file_visibility_update": "File visibility changed",
+        "file_delete": "File deletion"
       }
     },
     "title": "Admin · Updates",
@@ -288,7 +291,8 @@
       "admins": "Admins",
       "logs": "Activity",
       "content": "Site content",
-      "allergens": "Dish database"
+      "allergens": "Dish database",
+      "files": "Files"
     },
     "feedback": {
       "loading": "Loading feedback…",
@@ -429,7 +433,8 @@
         "allergens": "Ingredients and allergens for catalog and translation dishes.",
         "photos": "Dish photos for the menu.",
         "feedback": "Problem reports and suggestions from users.",
-        "admins": "Accounts, passwords and access permissions."
+        "admins": "Accounts, passwords and access permissions.",
+        "files": "File archive"
       }
     }
   },
@@ -596,7 +601,8 @@
     "installAppDone": "App added",
     "installAppTitle": "How to add the app",
     "installAppText": "If the browser did not show a system prompt, open its menu and choose “Install app” or “Add to home screen”.",
-    "privacyLink": "Privacy and terms"
+    "privacyLink": "Privacy and terms",
+    "filesLink": "Files"
   },
   "dishDatabase": {
     "title": "Dish database",
@@ -685,5 +691,27 @@
   "privacy": {
     "publishedDefault": "the publication date",
     "lastEdited": "Last edited: {date}"
+  },
+  "files": {
+    "title": "File archive",
+    "formats": "Supported: {formats}. Maximum size: {size}.",
+    "upload": "Upload file",
+    "uploadError": "Could not upload the file.",
+    "loadError": "Could not load the file list.",
+    "visibilityError": "Could not change file visibility.",
+    "deleteError": "Could not delete the file.",
+    "deleteConfirm": "Delete “{name}”?",
+    "empty": "No files have been uploaded yet.",
+    "public": "Public file",
+    "private": "Private file",
+    "open": "Open",
+    "download": "Download",
+    "external": "Open in new tab",
+    "delete": "Delete",
+    "publicTitle": "Files",
+    "publicSubtitle": "Documents published by administrators.",
+    "emptyPublic": "There are no public files yet.",
+    "previewError": "Could not preview the file. Use the download button.",
+    "emptySheet": "The file is empty"
   }
 }

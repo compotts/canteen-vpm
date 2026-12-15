@@ -45,6 +45,9 @@ export function DesignSettings({ onClose }: { onClose: () => void }) {
       <Link href="/dish-database" className="design-button" onClick={onClose}>
         {t("nav.database")}
       </Link>
+      <Link href="/files" className="design-button" onClick={onClose}>
+        {t("filesLink")}
+      </Link>
       <Link href="/privacy" className="design-button" onClick={onClose}>
         {t("privacyLink")}
       </Link>

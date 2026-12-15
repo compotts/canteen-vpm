@@ -4,6 +4,7 @@ import type { UpdateVersionColor } from "@/lib/update-version";
 import {
   index,
   boolean,
+  integer,
   jsonb,
   numeric,
   pgTable,
@@ -213,6 +214,26 @@ export const webPushSubscriptions = pgTable(
     uniqueIndex("web_push_subscriptions_endpoint_key").on(table.endpoint),
     index("web_push_subscriptions_username_idx").on(table.username),
   ]
+);
+
+export const fileDocuments = pgTable(
+  "file_documents",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    originalName: text("original_name").notNull(),
+    blobUrl: text("blob_url").notNull(),
+    contentType: text("content_type").notNull(),
+    size: integer("size").notNull(),
+    isPublic: boolean("is_public").notNull().default(false),
+    uploadedBy: text("uploaded_by").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [index("file_documents_created_at_idx").on(desc(table.createdAt))]
 );
 
 export const sentOrderReminders = pgTable(
